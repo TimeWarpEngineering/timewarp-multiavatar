@@ -58,6 +58,7 @@ Acceptance:
 - Review oracle round 1: claude (Opus 5.5), effort 1, roster general, max-turns 80. One open suggestion (M1), fix pass requested — 2026-11-29
 - Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 3b0ac658-ecce-4705-9c77-d0397abc639f, max-turns 80, artifacts general.md, merged.md — 2026-11-29T01:07:30Z
 - Fix pass (implement-fix-2): dropped `actions: write` and its comment from the `ci` job. The upload step is unchanged. `actions/upload-artifact@v4` uses the runner runtime token; this repo has no artifact-prune step that would need the grant. — 2026-11-29
+- Boy-scout: the commit attest then failed `package-pin-currency`. `TimeWarp.Amuru` and `TimeWarp.Amuru.Tools` moved from `3.0.0-beta.11` to `3.0.0-beta.12` in `Directory.Packages.props`. Both are dev-only pins. Amuru's beta.12 cut shipped no new public API. `dotnet run --file tools/dev-cli/dev.cs -- --help` exited 0 on the new pins. — 2026-11-29
 
 ## Review
 
@@ -89,7 +90,7 @@ Gates (fix pass, after dropping `actions: write`):
 
 - `./bin/dev build`: pass, 0 warnings, 0 errors. Packed `artifacts/packages/TimeWarp.Multiavatar.1.0.0-beta.16.nupkg`.
 - Test files: none added or edited. No test names the workflow, `PackageOutputPath`, or `GeneratePackageOnBuild`. Not run here. CI runs the suite on the pull request.
-- `ganda repo audit`: pass, exit 0, 42 passed, 0 failed, 1 pre-existing warning (`vscode-window-icon`).
+- `ganda repo audit`: the run before the pin bump passed (exit 0, 42 passed, 0 failed, 1 warning). The commit attest then failed `package-pin-currency` (`TimeWarp.Amuru` and `TimeWarp.Amuru.Tools` `3.0.0-beta.11` behind `3.0.0-beta.12`). After that bump, `ganda repo audit` passed again: exit 0, 42 passed, 0 failed, 1 pre-existing warning (`vscode-window-icon`).
 
 Smoke check beside the build: `dotnet build tests/timewarp-multiavatar-tests/timewarp-multiavatar-tests.csproj -c Debug` left the Release nupkg hash unchanged (`edd2132097992a0f15e4469cc3966a59f9a6872c592b9a2da91f0642d1925de8`).
 
