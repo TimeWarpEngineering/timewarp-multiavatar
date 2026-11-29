@@ -34,6 +34,8 @@ Acceptance criteria:
 - Minted by ganda task wave run 20261128T223459Z-6b848e
 - `ganda repo audit --fix` wrote `.vscode/settings.json` and `.vscode/tasks.json` for `vscode-window-icon`. `.vscode/` stays gitignored: tracking `settings.json` fails `vscode-settings-gitignore`. A clean checkout still reports that warning and exits 0.
 - Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-11-29T00:03:37Z
+- Review oracle: general reviewer (claude, model claude-opus-5-5), effort 1, max-turns 80, session not reported, round 1, disposition clean — 2026-11-29
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 2d18baff-1fa5-4dff-bdf1-574b04238760, max-turns 80, artifacts general.md, merged.md, disposition.md — 2026-11-29T00:04:42Z
 
 ## Results
 
@@ -48,8 +50,19 @@ Acceptance criteria:
 - `dotnet run --file tools/dev-cli/dev.cs -- self-install` — passed. CI's pull-request workflow publishes this binary for a build-required diff.
 - `ganda repo audit` — passed, exit 0, 43 passed, 0 failed, 0 warnings. The first run exited 0 with the pre-existing `vscode-window-icon` warning; `--fix` wrote the gitignored `.vscode` files, and the audit after restoring the `.vscode/` gitignore passed clean on this worktree.
 
+### Review disposition
+
+- Rounds: 1. Roster: general, effort 1.
+- Final counts: bug 0, suggestion 0, nit 0 (0 open, 0 fixed, 0 wontfix).
+- Disposition: `clean`. No findings were raised.
+- Paths: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`, `review/disposition.md`.
+
 ### How to validate
 
 Smoke: `./bin/dev build && ./bin/dev check-version && ganda repo audit`
 
 Expect: the build succeeds with 0 warnings and 0 errors, check-version reports source `1.0.0-beta.16` ahead of NuGet `1.0.0-beta.15` and exits 0, and the audit exits 0. `Directory.Packages.props` pins Nuru and Nuru.DevCli at 4.0.0-beta.18, Build.Tasks at 2.0.1-beta.2, Amuru and Amuru.Tools at 3.0.0-beta.11, and Terminal at 2.0.0-beta.3.
+
+## Review
+
+- Round 1: Done
