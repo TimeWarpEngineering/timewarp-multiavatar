@@ -60,10 +60,12 @@ Acceptance:
 - Fix pass (implement-fix-2): dropped `actions: write` and its comment from the `ci` job. The upload step is unchanged. `actions/upload-artifact@v4` uses the runner runtime token; this repo has no artifact-prune step that would need the grant. — 2026-11-29
 - Boy-scout: the commit attest then failed `package-pin-currency`. `TimeWarp.Amuru` and `TimeWarp.Amuru.Tools` moved from `3.0.0-beta.11` to `3.0.0-beta.12` in `Directory.Packages.props`. Both are dev-only pins. Amuru's beta.12 cut shipped no new public API. `dotnet run --file tools/dev-cli/dev.cs -- --help` exited 0 on the new pins. — 2026-11-29
 
+- Review oracle round 2: claude (Opus 5.5), effort 1, roster general, max-turns 80. M1 verified fixed. No new findings. Disposition clean. — 2026-11-29
+
 ## Review
 
-- Round 1: M1 applied on the fix pass. Round 2 has not run.
-
+- Round 1: M1 applied on the fix pass.
+- Round 2: Done
 ## Notes
 
 Same class of gap as timewarp-heroicons 018 and timewarp-build-tasks 015.
@@ -98,5 +100,12 @@ Smoke check beside the build: `dotnet build tests/timewarp-multiavatar-tests/tim
 
 Round 1 (effort 1, general): 0 bug, 1 suggestion, 0 nit. M1 asked to drop the unneeded
 `actions: write` grant and its comment in `.github/workflows/workflow.yml`. The fix pass
-removed both and left the upload step. Round 2 has not run. Files:
-`review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`.
+removed both and left the upload step.
+
+Round 2 (effort 1, general) covered the fix delta (`f867891`, `f99f54e`). M1 is fixed. The
+Amuru pin bump affects only dev tooling and was required by the audit. No new findings.
+
+Final counts: bug 0, suggestion 1 fixed, nit 0. 0 open, 0 wontfix.
+Disposition: **clean** (2 rounds). Files: `review/review-framework.md`,
+`review/round-1/general.md`, `review/round-1/merged.md`, `review/round-2/general.md`,
+`review/round-2/merged.md`, `review/disposition.md`.
