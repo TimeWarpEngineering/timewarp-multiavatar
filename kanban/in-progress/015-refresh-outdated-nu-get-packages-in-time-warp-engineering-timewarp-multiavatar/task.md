@@ -33,6 +33,7 @@ Acceptance criteria:
 
 - Minted by ganda task wave run 20261128T223459Z-6b848e
 - `ganda repo audit --fix` wrote `.vscode/settings.json` and `.vscode/tasks.json` for `vscode-window-icon`. `.vscode/` stays gitignored: tracking `settings.json` fails `vscode-settings-gitignore`. A clean checkout still reports that warning and exits 0.
+- Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-11-29T00:03:37Z
 
 ## Results
 
