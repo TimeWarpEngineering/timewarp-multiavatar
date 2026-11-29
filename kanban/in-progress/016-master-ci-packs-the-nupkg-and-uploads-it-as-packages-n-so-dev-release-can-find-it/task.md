@@ -52,6 +52,7 @@ Acceptance:
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-11-29), filed from the jenzi session while running the refresh wave for Steven
 - Implementer: Release builds pack `TimeWarp.Multiavatar` into `artifacts/packages`. The master push uploads that nupkg as `Packages-<run>` and fails when it is missing.
+- Implement oracle: implemented by implementer-cursor (cursor, vendor xai, model grok-4.7-high), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-11-29T01:06:00Z
 
 ## Notes
 
