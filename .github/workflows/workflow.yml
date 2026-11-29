@@ -42,6 +42,8 @@ jobs:
     permissions:
       contents: read
       id-token: write  # Required for NuGet Trusted Publishing (OIDC)
+      # write: upload-artifact publishes Packages-* with the job token.
+      actions: write
 
     steps:
     - uses: actions/checkout@v4
@@ -94,6 +96,18 @@ jobs:
         name: coverage
         path: artifacts/coverage
         if-no-files-found: warn
+
+    - name: Upload packages
+      # Green master push only. `dev release` looks for Packages-* on the
+      # successful workflow.yml run of the tagged commit. The Release build
+      # packs into artifacts/packages. error fails the push when no nupkg is
+      # found. Pull requests, dispatch, and the release event do not upload.
+      if: success() && github.event_name == 'push' && github.ref == 'refs/heads/master'
+      uses: actions/upload-artifact@v4
+      with:
+        name: Packages-${{ github.run_number }}
+        path: artifacts/packages/*.nupkg
+        if-no-files-found: error
 
     # --- release / dry / release:published: version, build, pack, optional push ---
     - name: Resolve version

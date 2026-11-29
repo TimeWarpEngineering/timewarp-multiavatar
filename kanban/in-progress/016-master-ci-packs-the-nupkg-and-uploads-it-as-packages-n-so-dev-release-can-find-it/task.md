@@ -20,19 +20,65 @@ runs carry `Packages-N`. The upload should fail the run when no nupkg is found.
 Blocks: the wave's multiavatar 1.0.0-beta.16 release, and behind it timewarp-architecture
 2.0.0-beta.34 and timewarp-ganda 1.0.0-beta.39.
 
+## Goal (implementer restatement)
+
+A push of `master` must pack `TimeWarp.Multiavatar` and upload that nupkg as
+`Packages-<run number>`, or fail the run when the file is missing. Today the push
+path only restores, builds, tests, and uploads `coverage`. Packing runs only for a
+published release or a `workflow_dispatch` in `release` or `dry` mode, and nothing
+uploads `Packages-*`, so `dev release` refuses the green commit.
+
+Acceptance:
+
+- The same Release build the master push already runs writes the nupkg to
+  `artifacts/packages` (the path timewarp-terminal and timewarp-amuru publish via
+  `PackageOutputPath`). Packing is Release-only, so a Debug build of the tests does
+  not replace that package.
+- On a green push to `master`, the workflow uploads `artifacts/packages/*.nupkg` as
+  `Packages-${{ github.run_number }}` with `if-no-files-found: error`. Pull requests,
+  dispatch, and the release event do not upload that artifact.
+- `ganda repo audit` passes.
+- After merge, the master push run carries `Packages-*` and `dev release --dry-run`
+  can see it. That check waits on the merge.
+
 ## Checklist
 
-- [ ] A push run on master packs the nupkg
-- [ ] The run uploads it as `Packages-${{ github.run_number }}` and fails when no nupkg is found
-- [ ] `ganda repo audit` passes
+- [x] A push run on master packs the nupkg
+- [x] The run uploads it as `Packages-${{ github.run_number }}` and fails when no nupkg is found
+- [x] `ganda repo audit` passes
 - [ ] After merge, the master push run carries a `Packages-*` artifact and `dev release --dry-run` passes
 
 ## Session
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-11-29), filed from the jenzi session while running the refresh wave for Steven
+- Implementer: Release builds pack `TimeWarp.Multiavatar` into `artifacts/packages`. The master push uploads that nupkg as `Packages-<run>` and fails when it is missing.
 
 ## Notes
 
 Same class of gap as timewarp-heroicons 018 and timewarp-build-tasks 015.
 After this merges and master CI is green, resume the wave:
 `ganda task wave --resume 20261128T223459Z-6b848e`.
+
+## Results
+
+The Release build (`./bin/dev build`, and the push job's `dotnet build --configuration Release`) writes `TimeWarp.Multiavatar.<version>.nupkg` to `artifacts/packages` via `PackageOutputPath`. `GeneratePackageOnBuild` is Release-only, so a Debug build of the test project does not replace that package. On a green push to `master`, `.github/workflows/workflow.yml` uploads `artifacts/packages/*.nupkg` as `Packages-${{ github.run_number }}` with `if-no-files-found: error`. The job token has `actions: write` so the upload can publish the file. Pull requests, `workflow_dispatch`, and the release event do not upload. The release path still packs to `nupkgs` and pushes that copy to NuGet.
+
+No test file covers `PackageOutputPath`, `GeneratePackageOnBuild`, or the workflow upload. None was added or edited. CI runs the suite on the pull request.
+
+`ganda repo audit` passed with one pre-existing warning, `vscode-window-icon`. It was left.
+
+The last checklist item waits on merge. This walk does not merge.
+
+### How to validate
+
+Smoke: `./bin/dev build && ls artifacts/packages/*.nupkg`
+
+Expect: the Release build prints `Successfully created package '…/artifacts/packages/TimeWarp.Multiavatar.1.0.0-beta.16.nupkg'`, that file is the only `*.nupkg` under `artifacts/packages`, and a later Debug build of `tests/timewarp-multiavatar-tests` does not change its hash. After merge, the master push run of `workflow.yml` uploads `Packages-<run number>` (`if-no-files-found: error`), and `dev release --dry-run` for `1.0.0-beta.16` finds that artifact.
+
+Gates:
+
+- `./bin/dev build`: pass, 0 warnings, 0 errors. Packed `artifacts/packages/TimeWarp.Multiavatar.1.0.0-beta.16.nupkg`. No nupkg under `source/` or `tests/`.
+- Test files: none added or edited, and no test names the packaging properties or the upload step. Not run here.
+- `ganda repo audit`: pass, exit 0, 42 passed, 0 failed, 1 pre-existing warning (`vscode-window-icon`).
+
+Smoke check beside the build: `dotnet build tests/timewarp-multiavatar-tests/timewarp-multiavatar-tests.csproj -c Debug` left the Release nupkg hash unchanged (`edd2132097992a0f15e4469cc3966a59f9a6872c592b9a2da91f0642d1925de8`).
