@@ -42,8 +42,6 @@ jobs:
     permissions:
       contents: read
       id-token: write  # Required for NuGet Trusted Publishing (OIDC)
-      # write: upload-artifact publishes Packages-* with the job token.
-      actions: write
 
     steps:
     - uses: actions/checkout@v4
