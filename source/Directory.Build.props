@@ -2,6 +2,20 @@
   <!-- Import root Directory.Build.props -->
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
+  <PropertyGroup Label="Packaging">
+    <IsPackable>true</IsPackable>
+    <!-- Same directory the master push upload reads. A Release build
+         (./bin/dev build, and the push job's dotnet build) writes the nupkg here. -->
+    <PackageOutputPath>$(PackagesDirectory)</PackageOutputPath>
+  </PropertyGroup>
+  <!-- Pack only Release builds. Tests reference this library and build it in
+       Debug. An unconditional GeneratePackageOnBuild would rewrite the Release
+       nupkg in artifacts/packages, and the master push would upload that Debug
+       package (timewarp-terminal / timewarp-nuru task 503). -->
+  <PropertyGroup Label="Release-only packing">
+    <GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
+  </PropertyGroup>
+
   <!-- Package metadata for NuGet publishing -->
   <PropertyGroup Label="Package Metadata">
     <Version>1.0.0-beta.16</Version>
