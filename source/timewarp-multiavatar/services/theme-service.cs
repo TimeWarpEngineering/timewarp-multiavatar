@@ -3,7 +3,7 @@
 #endregion
 
 #region Design
-// The theme number is the numeric prefix of the resource file name (e.g. "00" from 00-robo.json). An unknown theme yields no colours, but a known theme missing the requested part throws KeyNotFoundException.
+// The theme number is the numeric prefix of the resource file name (e.g. "00" from TimeWarp.Multiavatar.data.themes.00-robo.json). An unknown theme yields no colours, but a known theme missing the requested part throws KeyNotFoundException.
 #endregion
 
 namespace TimeWarp.Multiavatar;
@@ -19,11 +19,9 @@ public static class ThemeService
     
     private static void LoadThemes()
     {
-        // Load themes from embedded resources
         Assembly assembly = typeof(ThemeService).Assembly;
         string[] resourceNames = assembly.GetManifestResourceNames();
         
-        // Look for theme resources: TimeWarp.Multiavatar.data.themes.*.json
         string[] themeResources =
         [
             .. resourceNames.Where(name =>
@@ -39,16 +37,14 @@ public static class ThemeService
         
         foreach (string resourceName in themeResources)
         {
-            // Extract theme number from resource name
-            // e.g., "TimeWarp.Multiavatar.data.themes.00-robo.json" -> "00"
             string fileName = resourceName.Split('.').Last(item => item.Contains('-', StringComparison.Ordinal));
             string themeNumber = fileName.Split('-')[0];
             
             using Stream? stream = assembly.GetManifestResourceStream(resourceName);
             if (stream == null) continue;
             
-            using StreamReader reader = new(stream);
-            string json = reader.ReadToEnd();
+            using StreamReader streamReader = new(stream);
+            string json = streamReader.ReadToEnd();
             Theme? theme = JsonSerializer.Deserialize(json, MultiavatarJsonContext.Default.Theme);
             
             if (theme != null)
