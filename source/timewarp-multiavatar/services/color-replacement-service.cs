@@ -1,5 +1,5 @@
 #region Purpose
-// Replaces the colour placeholders (e.g. "#01;") in an SVG part template with the colours of the selected theme variant.
+// Replaces the colour placeholders (e.g. "#01;" becomes "#ff0000;") in an SVG part template with the colours of the selected theme variant.
 #endregion
 
 #region Design
@@ -15,21 +15,18 @@ public static partial class ColorReplacementService
         ArgumentException.ThrowIfNullOrEmpty(svgString);
         ArgumentNullException.ThrowIfNull(colors);
         
-        // Find all color placeholders in the SVG
         Regex regex = ColorPlaceholderRegex();
-        MatchCollection matches = regex.Matches(svgString);
+        MatchCollection placeholderMatchCollection = regex.Matches(svgString);
         
-        // Replicate JavaScript's behavior: replace first occurrence of each match
         string resultFinal = svgString;
         
-        for (int i = 0; i < matches.Count && i < colors.Length; i++)
+        for (int i = 0; i < placeholderMatchCollection.Count && i < colors.Length; i++)
         {
-            string fullMatch = matches[i].Value;  // e.g., "#01;"
-            string replacement = colors[i] + ";";  // e.g., "#ff0000;"
+            string fullMatch = placeholderMatchCollection[i].Value;
+            string replacement = colors[i] + ";";
             
             global::TimeWarp.Terminal.Terminal.WriteErrorLine($"Replacing first occurrence of {fullMatch} -> {replacement}");
             
-            // Find and replace the FIRST occurrence in the current string
             int index = resultFinal.IndexOf(fullMatch, StringComparison.Ordinal);
             if (index >= 0)
             {

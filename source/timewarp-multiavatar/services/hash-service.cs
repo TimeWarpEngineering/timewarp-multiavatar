@@ -28,7 +28,6 @@ public static partial class HashService
         string hashHex = GetSha256Hash(input);
         string hashNumbers = GetSha256Numbers(hashHex);
         
-        // Take first 12 digits
         return hashNumbers.Length >= 12 ? hashNumbers[..12] : hashNumbers.PadRight(12, '0');
     }
     

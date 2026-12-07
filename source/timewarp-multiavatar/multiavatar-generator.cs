@@ -4,6 +4,8 @@
 
 #region Design
 // Parts are layered in the fixed order env, head, clo, top, eyes, mouth; sansEnv blanks the env layer. The optional ver dictionary overrides the part number and theme variant chosen from the hash.
+// Hash slices map to parts as env 0-2, clo 2-4, head 4-6, mouth 6-8, eyes 8-10, top 10-12; each selection is a two-digit part number plus a theme variant letter (e.g. "12A"). The env part's number is the avatar type logged for debugging.
+// GetFinalSvg returns an empty string when the part template is missing and the uncoloured template when the theme has no colours for it.
 #endregion
 
 namespace TimeWarp.Multiavatar;
@@ -15,10 +17,8 @@ public static class MultiavatarGenerator
         if (string.IsNullOrEmpty(input))
             return "";
         
-        // Generate hash and extract parts
         string hash = HashService.GenerateHash(input);
         
-        // Get parts selection (range 0-47)
         Dictionary<string, string> parts = new()
         {
             ["env"] = HashService.GetPartSelection(hash.Substring(0, 2)),
@@ -29,24 +29,20 @@ public static class MultiavatarGenerator
             ["top"] = HashService.GetPartSelection(hash.Substring(10, 2))
         };
         
-        // Determine avatar type from the env part
-        string envPartSelection = parts["env"];  // e.g. "07C"
-        string avatarType = envPartSelection[..2];  // e.g. "07"
+        string envPartSelection = parts["env"];
+        string avatarType = envPartSelection[..2];
         
         global::TimeWarp.Terminal.Terminal.WriteErrorLine($"DEBUG: Avatar type={avatarType} from env={envPartSelection}");
         
-        // Get the final SVG for each part
         Dictionary<string, string> final = [];
         
-        foreach (KeyValuePair<string, string> part in parts)
+        foreach (KeyValuePair<string, string> partKeyValuePair in parts)
         {
-            if (part.Key == "part") continue; // Skip the debug part
+            if (partKeyValuePair.Key == "part") continue;
             
-            // Extract the part number and theme variant from this part's selection
-            string partNumber = part.Value[..2]; // First 2 chars, e.g. "12" from "12A"
-            string partThemeVariant = part.Value[^1..]; // Last character, e.g. "A" from "12A"
+            string partNumber = partKeyValuePair.Value[..2];
+            string partThemeVariant = partKeyValuePair.Value[^1..];
             
-            // Override with version if provided
             string finalPartNumber = partNumber;
             string finalThemeVariant = partThemeVariant;
             
@@ -63,17 +59,15 @@ public static class MultiavatarGenerator
                 }
             }
             
-            global::TimeWarp.Terminal.Terminal.WriteErrorLine($"  Part {part.Key}: partNumber={finalPartNumber}, theme={finalThemeVariant}");
-            final[part.Key] = GetFinalSvg(part.Key, finalPartNumber, finalThemeVariant);
+            global::TimeWarp.Terminal.Terminal.WriteErrorLine($"  Part {partKeyValuePair.Key}: partNumber={finalPartNumber}, theme={finalThemeVariant}");
+            final[partKeyValuePair.Key] = GetFinalSvg(partKeyValuePair.Key, finalPartNumber, finalThemeVariant);
         }
         
-        // Without environment
         if (sansEnv)
         {
             final["env"] = "";
         }
         
-        // Combine all parts in the correct order
         string svgStart = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 231 231\">";
         string svgEnd = "</svg>";
         
@@ -89,24 +83,20 @@ public static class MultiavatarGenerator
     
     private static string GetFinalSvg(string partName, string avatarType, string themeVariant)
     {
-        // Get the avatar type number (e.g. "07" from "07C")
         string avatarTypeNumber = avatarType.Length >= 2 ? avatarType.Substring(0, 2) : avatarType;
         
-        // Get SVG template for this part
         string svgTemplate = PartTemplates.GetPart(avatarTypeNumber, partName);
         if (string.IsNullOrEmpty(svgTemplate))
         {
-            return ""; // Part not found
+            return "";
         }
         
-        // Get theme colors for this part
         string[] colors = ThemeService.GetThemeColors(avatarTypeNumber, themeVariant, partName);
         if (colors.Length == 0)
         {
-            return svgTemplate; // Return without color replacement
+            return svgTemplate;
         }
         
-        // Replace colors
         return ColorReplacementService.ReplaceColors(svgTemplate, colors);
     }
 }

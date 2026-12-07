@@ -3,7 +3,7 @@
 #endregion
 
 #region Design
-// The avatar type is the numeric prefix of the resource file name (e.g. "00" from 00-robo.json). The loader also accepts the svg_templates spelling in case the hyphen is converted to an underscore in resource names.
+// The avatar type is the numeric prefix of the resource file name (e.g. "00" from TimeWarp.Multiavatar.data.svg-templates.00-robo.json). The loader also accepts the svg_templates spelling in case the hyphen is converted to an underscore in resource names.
 #endregion
 
 namespace TimeWarp.Multiavatar;
@@ -19,11 +19,9 @@ public static class PartTemplates
     
     private static void LoadTemplates()
     {
-        // Load SVG templates from embedded resources
         Assembly assembly = typeof(PartTemplates).Assembly;
         string[] resourceNames = assembly.GetManifestResourceNames();
         
-        // Look for template resources: TimeWarp.Multiavatar.data.svg-templates.*.json
         string[] templateResources =
         [
             .. resourceNames.Where(name =>
@@ -33,7 +31,6 @@ public static class PartTemplates
         
         if (templateResources.Length == 0)
         {
-            // Try alternate naming pattern (hyphen might be converted to underscore)
             templateResources =
             [
                 .. resourceNames.Where(name =>
@@ -50,16 +47,14 @@ public static class PartTemplates
         
         foreach (string resourceName in templateResources)
         {
-            // Extract avatar type from resource name
-            // e.g., "TimeWarp.Multiavatar.data.svg-templates.00-robo.json" -> "00"
             string fileName = resourceName.Split('.').Last(item => item.Contains('-', StringComparison.Ordinal));
             string avatarType = fileName.Split('-')[0];
             
             using Stream? stream = assembly.GetManifestResourceStream(resourceName);
             if (stream == null) continue;
             
-            using StreamReader reader = new(stream);
-            string json = reader.ReadToEnd();
+            using StreamReader streamReader = new(stream);
+            string json = streamReader.ReadToEnd();
             Dictionary<string, string>? parts = JsonSerializer.Deserialize(json, MultiavatarJsonContext.Default.DictionaryStringString);
             
             if (parts != null)
