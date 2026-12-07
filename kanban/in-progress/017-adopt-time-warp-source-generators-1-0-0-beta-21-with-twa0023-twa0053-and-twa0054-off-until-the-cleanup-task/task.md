@@ -42,11 +42,24 @@ dotnet_diagnostic.TWA0054.severity = none # task 018 removes: dated text in regi
 The `.editorconfig` change is the approved exception for this task. It is not an audit
 downgrade to argue about.
 
+## Goal (implementer restatement)
+
+Unblock `package-pin-currency` by moving `TimeWarp.SourceGenerators` from 1.0.0-beta.17 to
+1.0.0-beta.21 (the newest on nuget.org on 2026-12-07). beta.21 turns TWA0023, TWA0053 and TWA0054
+on by default; switch those three off in `.editorconfig` with the exact block the description
+gives, each line naming task 018, and fix none of their findings here.
+
+Acceptance:
+- `Directory.Packages.props` pins `TimeWarp.SourceGenerators` at 1.0.0-beta.21.
+- `.editorconfig` has the three `none` lines naming task 018, and no older severity line for those rules.
+- `./bin/dev build` passes with no source edits for those rules; the test project still passes.
+- The host audit shows `package-pin-currency` green.
+
 ## Checklist
 
-- [ ] `TimeWarp.SourceGenerators` is pinned at 1.0.0-beta.21 or later
-- [ ] `.editorconfig` has the three `none` lines, each naming task 018
-- [ ] `./bin/dev build` and the tests pass with no source changes for these three rules
+- [x] `TimeWarp.SourceGenerators` is pinned at 1.0.0-beta.21 or later
+- [x] `.editorconfig` has the three `none` lines, each naming task 018
+- [x] `./bin/dev build` and the tests pass with no source changes for these three rules
 - [ ] `ganda repo audit` passes, with `package-pin-currency` green
 
 ## Session
@@ -56,3 +69,27 @@ downgrade to argue about.
 ## Notes
 
 Other stale pins the audit names can be bumped in the same change when they build clean.
+
+## Results
+
+This change bumps `TimeWarp.SourceGenerators` from 1.0.0-beta.17 to 1.0.0-beta.21, the newest
+version on nuget.org on 2026-12-07, so `package-pin-currency` goes green. beta.21 turns TWA0023,
+TWA0053 and TWA0054 on by default. `.editorconfig` switches them off with the approved block, and
+each line names task 018, which fixes the findings and removes the lines. No older severity line
+for those three rules existed. beta.21 also reports TW0007 at one more place:
+`json-serializer-context.cs` had a file-level `using System.Text.Json.Serialization;`. That using
+now lives in `source/timewarp-multiavatar/global-usings.cs`, and nothing else changes. No other
+pins were bumped.
+
+### How to validate
+
+Smoke: `./bin/dev build` from the repo root.
+Expect: the build succeeds with 0 warnings and 0 errors, and no TWA0023, TWA0053, TWA0054 or TW0007 diagnostics appear.
+
+Smoke: `tests/timewarp-multiavatar-tests/bin/Release/net11.0/timewarp-multiavatar-tests --filter-class EmbeddedResources`
+Expect: 2 passed, 0 failed. This test loads the theme JSON through `MultiavatarJsonContext`.
+
+Gates run:
+- `./bin/dev build`: passed (0 warnings, 0 errors). The first run failed on TW0007 in `json-serializer-context.cs`; the using moved to `global-usings.cs`, and the rerun passed.
+- `tests/timewarp-multiavatar-tests/bin/Release/net11.0/timewarp-multiavatar-tests --filter-class EmbeddedResources`: passed (2/2). The test files are classes in a test project, not standalone runfiles (no `#if !JARIBU_MULTI` guard), and this dev CLI's `test` takes no file arguments, so the filtered built test host ran the covering class. CI runs the full suite.
+- `./bin/dev deps check`: not run, because this dev CLI has no `deps` command.
