@@ -58,8 +58,8 @@ Acceptance:
 ## Checklist
 
 - [x] `TimeWarp.SourceGenerators` is pinned at 1.0.0-beta.21 or later
-- [x] `.editorconfig` has the three `none` lines, each naming task 018
-- [x] `./bin/dev build` and the tests pass with no source changes for these three rules
+- [x] ~~`.editorconfig` has the three `none` lines, each naming task 018~~ superseded: the host audit's `analyzer-suppressions` check refused the three lines, so this task fixed the findings and removed them
+- [x] `./bin/dev build` and the covering tests pass with TWA0023, TWA0053 and TWA0054 on
 - [ ] `ganda repo audit` passes, with `package-pin-currency` green
 
 ## Session
@@ -77,6 +77,23 @@ Acceptance:
 
 Other stale pins the audit names can be bumped in the same change when they build clean.
 
+## Audit fix pass (2026-12-07)
+
+The host audit failed `analyzer-suppressions`: the three `none` lines at `.editorconfig:428-430`
+are not in `.timewarp/suppression-baseline.json`, and the fix prompt bans keeping a suppression.
+The lines are gone and the 38 findings are fixed in the source, which is the scope task 018 was
+filed for:
+
+- TWA0053 (34): comments outside the context regions are deleted. Restatements of the code went;
+  the why that mattered (hash-slice-to-part mapping, the `"12A"` part number plus variant form,
+  the empty and uncoloured fallbacks in `GetFinalSvg`, the placeholder example, the full resource
+  name example) moved into each file's Design or Purpose region.
+- TWA0023 (4): `part` became `partKeyValuePair`, `matches` became `placeholderMatchCollection`,
+  and `reader` became `streamReader` in `part-templates.cs` and `theme-service.cs`.
+- TWA0054: no findings.
+
+No behaviour changes. Task 018 has nothing left to do and can be closed.
+
 ## Results
 
 This change bumps `TimeWarp.SourceGenerators` from 1.0.0-beta.17 to 1.0.0-beta.21, the newest
@@ -88,10 +105,19 @@ for those three rules existed. beta.21 also reports TW0007 at one more place:
 now lives in `source/timewarp-multiavatar/global-usings.cs`, and nothing else changes. No other
 pins were bumped.
 
+Audit fix pass: the three TWA0023, TWA0053 and TWA0054 `none` lines are removed from
+`.editorconfig`, and the 38 findings they hid are fixed in `source/timewarp-multiavatar`
+(comments moved into the context regions or deleted, four locals renamed to their type stem).
+This does task 018's work, so task 018 can be closed.
+
 ### How to validate
 
 Smoke: `./bin/dev build` from the repo root.
 Expect: the build succeeds with 0 warnings and 0 errors, and no TWA0023, TWA0053, TWA0054 or TW0007 diagnostics appear.
+`.editorconfig` has no TWA0023, TWA0053 or TWA0054 line.
+
+Smoke: `tests/timewarp-multiavatar-tests/bin/Release/net11.0/timewarp-multiavatar-tests --filter-class MultiavatarGenerator` (then `HashService`)
+Expect: 12 passed and 10 passed, 0 failed. The generator tests compare full SVGs against the reference SVGs, so they cover the edited colour replacement, template and theme code.
 
 Smoke: `tests/timewarp-multiavatar-tests/bin/Release/net11.0/timewarp-multiavatar-tests --filter-class EmbeddedResources`
 Expect: 2 passed, 0 failed. This test loads the theme JSON through `MultiavatarJsonContext`.
@@ -100,6 +126,12 @@ Gates run:
 - `./bin/dev build`: passed (0 warnings, 0 errors). The first run failed on TW0007 in `json-serializer-context.cs`; the using moved to `global-usings.cs`, and the rerun passed.
 - `tests/timewarp-multiavatar-tests/bin/Release/net11.0/timewarp-multiavatar-tests --filter-class EmbeddedResources`: passed (2/2). The test files are classes in a test project, not standalone runfiles (no `#if !JARIBU_MULTI` guard), and this dev CLI's `test` takes no file arguments, so the filtered built test host ran the covering class. CI runs the full suite.
 - `./bin/dev deps check`: not run, because this dev CLI has no `deps` command.
+
+Gates run in the audit fix pass:
+- `./bin/dev build` with the three `none` lines removed, before the fix: failed with 38 errors (34 TWA0053, 4 TWA0023). After the fix: passed (0 warnings, 0 errors, source and test projects).
+- `timewarp-multiavatar-tests --filter-class MultiavatarGenerator`: passed (12/12).
+- `timewarp-multiavatar-tests --filter-class EmbeddedResources`: passed (2/2).
+- `timewarp-multiavatar-tests --filter-class HashService`: passed (10/10).
 
 ### Review
 
