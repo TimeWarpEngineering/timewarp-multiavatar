@@ -23,7 +23,7 @@ public sealed class WorkflowCommand : ICommand<Unit>
   public sealed class Handler : IRequestHandler<WorkflowCommand, Unit>
   {
     private readonly ITerminal Terminal;
-    private CancellationToken Ct;
+    private CancellationToken CancellationToken;
     private string RepoRoot = null!;
     private string DevBin = null!;
 
@@ -34,13 +34,13 @@ public sealed class WorkflowCommand : ICommand<Unit>
 
     public async ValueTask<Unit> Handle(WorkflowCommand command, CancellationToken cancellationToken)
     {
-      Ct = cancellationToken;
+      CancellationToken = cancellationToken;
 
       if (!FindRepoRoot()) return Unit.Value;
 
-      PullRequestBuildDecision decision = await PullRequestBuildClassifier.DecideAsync(RepoRoot, Ct);
-      Terminal.WriteLine(decision.Message);
-      if (!decision.RequiresBuild)
+      PullRequestBuildDecision pullRequestBuildDecision = await PullRequestBuildClassifier.DecideAsync(RepoRoot, CancellationToken);
+      Terminal.WriteLine(pullRequestBuildDecision.Message);
+      if (!pullRequestBuildDecision.RequiresBuild)
       {
         Terminal.WriteLine("\nWorkflow completed successfully!".Green());
         return Unit.Value;
@@ -80,7 +80,7 @@ public sealed class WorkflowCommand : ICommand<Unit>
         .WithArguments("self-install")
         .WithWorkingDirectory(RepoRoot)
         .WithNoValidation()
-        .RunAsync(Ct);
+        .RunAsync(CancellationToken);
 
       if (exitCode != 0)
       {
@@ -97,7 +97,7 @@ public sealed class WorkflowCommand : ICommand<Unit>
       int exitCode = await Shell.Builder(DevBin)
         .WithArguments(subcommand)
         .WithNoValidation()
-        .RunAsync(Ct);
+        .RunAsync(CancellationToken);
 
       if (exitCode != 0)
       {

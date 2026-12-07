@@ -44,16 +44,22 @@ downgrade to argue about.
 
 ## Goal (implementer restatement)
 
-Unblock `package-pin-currency` by moving `TimeWarp.SourceGenerators` from 1.0.0-beta.17 to
-1.0.0-beta.21 (the newest on nuget.org on 2026-12-07). beta.21 turns TWA0023, TWA0053 and TWA0054
-on by default; switch those three off in `.editorconfig` with the exact block the description
-gives, each line naming task 018, and fix none of their findings here.
+The pin to `TimeWarp.SourceGenerators` 1.0.0-beta.21 is already on the branch, and the audit
+refused the three severity-none lines, so the product sources were fixed and the opt-out was
+removed. CI still compiles `tools/dev-cli/dev.cs` and fails there: TWA0053 on comments outside
+the context regions, and TWA0023 on identifiers that do not end with their type stem.
+
+This pass makes that runfile compile under the same rules. Comments that only restate the code
+are deleted. The constraint that `ICommand` and `Unit` live in `TimeWarp.Mediator` moves into
+the global-usings Design region. Fields, locals, and parameters this repo owns are renamed so
+the identifier ends with the type stem (`BuildCommand`, `CancellationToken`, `commandResult`,
+`commandOutput`, `nuruApp`, `pullRequestBuildDecision`). `Handle` parameter names stay, because
+they implement `IRequestHandler` and the analyzer skips those names.
 
 Acceptance:
-- `Directory.Packages.props` pins `TimeWarp.SourceGenerators` at 1.0.0-beta.21.
-- `.editorconfig` has the three `none` lines naming task 018, and no older severity line for those rules.
-- `./bin/dev build` passes with no source edits for those rules; the test project still passes.
-- The host audit shows `package-pin-currency` green.
+- `dotnet run --file tools/dev-cli/dev.cs -- --help` compiles with no TWA0023 or TWA0053 errors.
+- `./bin/dev build` still passes.
+- `.editorconfig` gains no severity-none line for these rules.
 
 ## Checklist
 
@@ -68,6 +74,7 @@ Acceptance:
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 142722b1-c9ce-44ec-a1a4-26463abb2317, max-turns 500, Done — 2026-12-07T01:30:56Z
 - Review oracle round 1: grok (Grok 4.7), session 7ae4bdb5-e789-4595-b935-5b8cbddd563b, effort 1, roster general, turn cap 80. No findings. Disposition clean. — 2026-12-07
 - Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7), session 7ae4bdb5-e789-4595-b935-5b8cbddd563b, max-turns 80, artifacts general.md, merged.md, disposition.md — 2026-12-07T01:35:46Z
+- CI fix: run 47730426520 attempt 1 failed `dotnet run --file tools/dev-cli/dev.cs -- workflow` at head ad56c78369e75682a20d0518a32df199de46f6d4. TWA0053 and TWA0023 in `tools/dev-cli` (the product sources were already clean). Fix pass renames type-stem identifiers and moves or deletes the comments.
 
 ## Review
 
@@ -96,19 +103,24 @@ No behaviour changes. Task 018 has nothing left to do and can be closed.
 
 ## Results
 
-This change bumps `TimeWarp.SourceGenerators` from 1.0.0-beta.17 to 1.0.0-beta.21, the newest
-version on nuget.org on 2026-12-07, so `package-pin-currency` goes green. beta.21 turns TWA0023,
-TWA0053 and TWA0054 on by default. `.editorconfig` switches them off with the approved block, and
-each line names task 018, which fixes the findings and removes the lines. No older severity line
-for those three rules existed. beta.21 also reports TW0007 at one more place:
-`json-serializer-context.cs` had a file-level `using System.Text.Json.Serialization;`. That using
-now lives in `source/timewarp-multiavatar/global-usings.cs`, and nothing else changes. No other
-pins were bumped.
+This change bumps `TimeWarp.SourceGenerators` from 1.0.0-beta.17 to 1.0.0-beta.21 so
+`package-pin-currency` goes green. beta.21 turns TWA0023, TWA0053 and TWA0054 on by default.
+The host audit refused the three severity-none lines, so those lines are gone and the findings
+are fixed in `source/timewarp-multiavatar` and in `tools/dev-cli`. CI compiles
+`tools/dev-cli/dev.cs` before the workflow runs; that compile failed TWA0023 and TWA0053 until
+the dev CLI identifiers ended with their type stem and comments sat inside the context regions.
+TW0007 moved one using into `source/timewarp-multiavatar/global-usings.cs`. No behaviour changes.
 
 Audit fix pass: the three TWA0023, TWA0053 and TWA0054 `none` lines are removed from
 `.editorconfig`, and the 38 findings they hid are fixed in `source/timewarp-multiavatar`
 (comments moved into the context regions or deleted, four locals renamed to their type stem).
-This does task 018's work, so task 018 can be closed.
+
+CI fix pass: run 47730426520 compiled the dev CLI runfile and reported TWA0053 on the banner in
+`dev.cs`, the mediator note in `global-usings.cs`, and the sample TODO, plus TWA0023 on
+`Command`, `Ct`, `command`, `result`, `app`, and `decision`. Those comments are deleted or moved
+into Design. The renamed identifiers are `BuildCommand`, `TestCommand`, `CancellationToken`,
+`commandResult`, `commandOutput`, `nuruApp`, and `pullRequestBuildDecision`. `Handle` parameter
+names stay, because they implement `IRequestHandler`.
 
 ### How to validate
 
@@ -132,6 +144,12 @@ Gates run in the audit fix pass:
 - `timewarp-multiavatar-tests --filter-class MultiavatarGenerator`: passed (12/12).
 - `timewarp-multiavatar-tests --filter-class EmbeddedResources`: passed (2/2).
 - `timewarp-multiavatar-tests --filter-class HashService`: passed (10/10).
+
+Gates run in the CI fix pass:
+- `dotnet run --file tools/dev-cli/dev.cs -- --help`: passed. The runfile compiles and prints help. This is the compile CI failed in run 47730426520.
+- `./bin/dev build`: passed (0 warnings, 0 errors).
+- No test file covers the dev CLI commands. This dev CLI's `test` takes no file arguments. CI runs the full suite.
+- `./bin/dev deps check`: not run, because this dev CLI has no `deps` command.
 
 ### Review
 

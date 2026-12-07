@@ -3,7 +3,7 @@
 #endregion
 #region Design
 // Discovers the repository root dynamically using Git.FindRoot()
-// Handler stores Command and Ct as fields so private methods are zero-parameter
+// Handler stores BuildCommand and CancellationToken as fields so private methods take no parameters
 // Streams MSBuild output via Amuru RunAsync by default; --quiet uses CaptureAsync
 #endregion
 
@@ -21,8 +21,8 @@ public sealed class BuildCommand : ICommand<Unit>
   public sealed class Handler : IRequestHandler<BuildCommand, Unit>
   {
     private readonly ITerminal Terminal;
-    private BuildCommand Command = null!;
-    private CancellationToken Ct;
+    private BuildCommand BuildCommand = null!;
+    private CancellationToken CancellationToken;
     private string RepoRoot = null!;
 
     public Handler(ITerminal terminal)
@@ -32,8 +32,8 @@ public sealed class BuildCommand : ICommand<Unit>
 
     public async ValueTask<Unit> Handle(BuildCommand command, CancellationToken cancellationToken)
     {
-      Command = command;
-      Ct = cancellationToken;
+      BuildCommand = command;
+      CancellationToken = cancellationToken;
 
       if (!FindRepoRoot()) return Unit.Value;
       if (!await CleanAsync()) return Unit.Value;
@@ -60,37 +60,37 @@ public sealed class BuildCommand : ICommand<Unit>
 
     private async Task<bool> CleanAsync()
     {
-      if (!Command.Clean) return true;
+      if (!BuildCommand.Clean) return true;
 
       Terminal.WriteLine("\nCleaning before build...");
-      CommandResult command = DotNet.Clean()
+      CommandResult commandResult = DotNet.Clean()
         .WithWorkingDirectory(RepoRoot)
         .WithNoValidation()
         .Build();
 
-      return await ExecuteAsync(command, "Clean failed!");
+      return await ExecuteAsync(commandResult, "Clean failed!");
     }
 
     private async Task<bool> BuildAsync()
     {
       Terminal.WriteLine("\nBuilding...");
-      CommandResult command = DotNet.Build()
+      CommandResult commandResult = DotNet.Build()
         .WithConfiguration("Release")
         .WithWorkingDirectory(RepoRoot)
         .WithNoValidation()
         .Build();
 
-      return await ExecuteAsync(command, "Build failed!");
+      return await ExecuteAsync(commandResult, "Build failed!");
     }
 
-    private async Task<bool> ExecuteAsync(CommandResult command, string failureMessage)
+    private async Task<bool> ExecuteAsync(CommandResult commandResult, string failureMessage)
     {
-      if (Command.Quiet)
+      if (BuildCommand.Quiet)
       {
-        CommandOutput result = await command.CaptureAsync(Ct);
-        if (!result.Success)
+        CommandOutput commandOutput = await commandResult.CaptureAsync(CancellationToken);
+        if (!commandOutput.Success)
         {
-          Terminal.WriteErrorLine(result.Combined);
+          Terminal.WriteErrorLine(commandOutput.Combined);
           Terminal.WriteErrorLine(failureMessage.Red());
           Environment.ExitCode = 1;
           return false;
@@ -99,7 +99,7 @@ public sealed class BuildCommand : ICommand<Unit>
         return true;
       }
 
-      int exitCode = await command.RunAsync(Ct);
+      int exitCode = await commandResult.RunAsync(CancellationToken);
       if (exitCode != 0)
       {
         Terminal.WriteErrorLine(failureMessage.Red());
