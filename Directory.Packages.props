@@ -15,7 +15,7 @@
     </PackageVersion>
     <PackageVersion Include="TimeWarp.Amuru" Version="3.0.0-beta.12" />
     <PackageVersion Include="TimeWarp.Amuru.Tools" Version="3.0.0-beta.12" />
-    <PackageVersion Include="TimeWarp.Terminal" Version="2.0.0-beta.7" />
+    <PackageVersion Include="TimeWarp.Terminal" Version="2.0.0-beta.8" />
     <PackageVersion Include="TimeWarp.Nuru.DevCli" Version="4.0.0-beta.21" />
     <!-- Tests -->
     <PackageVersion Include="TimeWarp.Jaribu.TestingPlatform" Version="1.0.0-beta.20" />
