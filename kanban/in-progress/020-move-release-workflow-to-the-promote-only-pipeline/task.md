@@ -49,6 +49,12 @@ A master push keeps uploading that artifact. `workflow_dispatch` stays on `workf
 - Created: cf13c603-6784-4172-a17b-4a7fc0b60601 (2026-12-09)
 - Implement oracle: promote-only release pipeline (2026-12-09)
 - Implement oracle: implemented by implementer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a25b68-06a1-7b53-bcb8-303eeaabfb61, max-turns 500, Done — 2026-12-09T15:38:20Z
+- Review oracle: Claude Code (claude-opus-5-5), headless, effort 3, roster general, turn cap 200 — round 1, disposition clean (2026-12-09)
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 65979221-c462-454e-90c9-73096be81d6b, max-turns 200, artifacts general.md, merged.md, disposition.md — 2026-12-09T15:40:35Z
+
+## Review
+
+- Round 1: Done
 
 ## Notes
 
@@ -69,3 +75,11 @@ Expect: the build succeeds. Release mode prints `Pipeline: tag-gate -> check-ver
 - `gh workflow run workflow.yml --ref task/020-move-release-workflow-to-the-promote-only-pipeline -f mode=probe` — passed. Run https://github.com/TimeWarpEngineering/timewarp-multiavatar/actions/runs/48338551092 concluded success. The `release` job logged in with OIDC and printed `Trusted publishing OK`. The `ci` job, the break-glass check, the rebuild-token step, and `Run release pipeline` were skipped.
 - No test file was added or edited. No test under `tests/` names `WorkflowCommand`. `./bin/dev test` takes no file argument (it runs the whole suite). Not run. CI runs it on the pull request.
 - `./bin/dev deps check` — not run. No package reference changed.
+
+### Review disposition
+
+- Rounds: 1. Roster: general (effort 3, by diff size of 1179 lines).
+- Final counts: bug 0, suggestion 0, nit 0 (0 open, 0 fixed, 0 wontfix).
+- Disposition: **clean**. No findings. The goal restatement matches the task (no misread).
+- The reviewer ran no build, test, or audit; the record above covers the change.
+- Paths: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`, `review/disposition.md`.
