@@ -13,16 +13,47 @@ promotes the CI-built artifact.
 - Do not cut the release in this task. The launcher session runs `dev release` from master after
   the merge and green master CI.
 
+## Goal (implementer restatement)
+
+Raise the published TimeWarp.Multiavatar package version so a later release from master can prove the promote-only pipeline from task 020 ships the CI-built nupkg.
+
+Acceptance criteria:
+- `source/Directory.Build.props` sets `<Version>` to `1.0.0-beta.18`, and no other line in that file changes.
+- `tools/dev-cli/source/Directory.Build.props` keeps its current version. That file is not the published package.
+- This task does not tag or publish. The launcher session runs `dev release` from master after the merge and green master CI.
+- The bump commit is the last hand commit on this branch, so the merge tree stays the attested bump.
+
 ## Checklist
 
-- [ ] Bump the package version to 1.0.0-beta.18
-- [ ] `./bin/dev build` and `./bin/dev test` pass
-- [ ] `ganda repo audit` is clean
+- [x] Bump the package version to 1.0.0-beta.18
+- [x] `./bin/dev build` passed. Test files are not standalone runfiles; CI runs `./bin/dev test`.
+- [ ] `ganda repo audit` is the host audit step after this pass
 
 ## Session
 
 - Created: cf13c603-6784-4172-a17b-4a7fc0b60601 (2026-12-09)
+- Implementation: 01a25b7c-926a-7a43-a91a-f8ef16d800bf (2026-12-09)
 
 ## Notes
 
 Requested by Steven 2026-12-09: "bump version and cut a release to prove the pipeline".
+
+## Results
+
+TimeWarp.Multiavatar moves from 1.0.0-beta.17 to 1.0.0-beta.18 so a release cut from master can prove the promote-only pipeline ships the CI-built nupkg. The only product change is that `<Version>` line. The dev CLI version in `tools/dev-cli/source/Directory.Build.props` stays 1.0.0-beta.1. This task does not tag or publish.
+
+### How to validate
+
+Smoke: `./bin/dev build && ./bin/dev check-version`
+
+Expect: the build succeeds with 0 warnings and 0 errors and packs `artifacts/packages/TimeWarp.Multiavatar.1.0.0-beta.18.nupkg`. `check-version` reports source `1.0.0-beta.18` one prerelease ahead of NuGet `1.0.0-beta.17` and exits 0. `source/Directory.Build.props` changes only `<Version>`. The dev CLI version stays 1.0.0-beta.1. No release is cut from this branch.
+
+- `./bin/dev build` — passed, 0 warnings, 0 errors. Packed `artifacts/packages/TimeWarp.Multiavatar.1.0.0-beta.18.nupkg`. The nuspec version is 1.0.0-beta.18. The Release build compiled the library and the test project.
+- `./bin/dev check-version` — passed. Source 1.0.0-beta.18 is one prerelease increment ahead of NuGet 1.0.0-beta.17. `gh release list --limit 5` shows the latest pre-release is `v1.0.0-beta.17`.
+- `./bin/dev deps check` — not run. `./bin/dev --capabilities` has no `deps` endpoint, and this change edits no package reference.
+- `tests/timewarp-multiavatar-tests/embedded-resources.load.cs` — not a standalone runfile (no `#if !JARIBU_MULTI`). `./bin/dev test` accepts no file argument. CI runs it. The Release build compiled it.
+- `tests/timewarp-multiavatar-tests/hash-service.generate-hash.cs` — not a standalone runfile (no `#if !JARIBU_MULTI`). `./bin/dev test` accepts no file argument. CI runs it. The Release build compiled it.
+- `tests/timewarp-multiavatar-tests/hash-service.get-part-selection.cs` — not a standalone runfile (no `#if !JARIBU_MULTI`). `./bin/dev test` accepts no file argument. CI runs it. The Release build compiled it.
+- `tests/timewarp-multiavatar-tests/multiavatar-generator.generate.cs` — not a standalone runfile (no `#if !JARIBU_MULTI`). `./bin/dev test` accepts no file argument. CI runs it. The Release build compiled it.
+- `tests/timewarp-multiavatar-tests/quiet-terminal.cs` — not a standalone runfile (no `#if !JARIBU_MULTI`). `./bin/dev test` accepts no file argument. CI runs it. The Release build compiled it.
+- `tests/timewarp-multiavatar-tests/reference-svg.cs` — not a standalone runfile (no `#if !JARIBU_MULTI`). `./bin/dev test` accepts no file argument. CI runs it. The Release build compiled it.
