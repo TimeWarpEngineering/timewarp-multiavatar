@@ -13,8 +13,8 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageVersion>
-    <PackageVersion Include="TimeWarp.Amuru" Version="3.0.0-beta.12" />
-    <PackageVersion Include="TimeWarp.Amuru.Tools" Version="3.0.0-beta.12" />
+    <PackageVersion Include="TimeWarp.Amuru" Version="3.0.0-beta.13" />
+    <PackageVersion Include="TimeWarp.Amuru.Tools" Version="3.0.0-beta.13" />
     <PackageVersion Include="TimeWarp.Terminal" Version="2.0.0-beta.8" />
     <PackageVersion Include="TimeWarp.Nuru.DevCli" Version="4.0.0-beta.21" />
     <!-- Tests -->
