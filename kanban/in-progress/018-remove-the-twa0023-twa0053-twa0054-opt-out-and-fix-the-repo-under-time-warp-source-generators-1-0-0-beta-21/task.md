@@ -57,6 +57,7 @@ Acceptance:
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-12-07), filed from the jenzi session for Steven
 - Implement pass (2026-12-09): the opt-out and the findings were already gone on this branch. Recorded the CS1591 choice. No product change.
+- Implement oracle: implemented by implementer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a25b0d-f15a-78c1-b324-f4bde955e7df, max-turns 500, Done — 2026-12-09T13:52:57Z
 
 ## Results
 
