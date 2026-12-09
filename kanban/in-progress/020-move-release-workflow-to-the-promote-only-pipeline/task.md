@@ -41,7 +41,7 @@ A master push keeps uploading that artifact. `workflow_dispatch` stays on `workf
 - [x] Release run: tag-gate, check-version, locate-run, download-artifact, verify, push; no rebuild
 - [x] `mode=probe` and break-glass dispatch behave as in the pattern
 - [x] `documentation/developer/guides/releasing.md` describes the flow
-- [ ] `gh workflow run workflow.yml -f mode=probe` succeeds on the branch
+- [x] `gh workflow run workflow.yml -f mode=probe` succeeds on the branch
 - [ ] `./bin/dev release --dry-run` still passes all guards on master after merge
 
 ## Session
@@ -55,15 +55,16 @@ Requested by Steven 2026-12-09: "file task to move it to follow our pattern".
 
 ## Results
 
-The release job no longer restores, builds, or packs TimeWarp.Multiavatar. A master push still uploads the Release nupkg as `Packages-<run>` (7-day retention, then the two newest). `release: published` and a confirmed break-glass dispatch (`mode=release` and `confirm=release`) run tag-gate, check-version, locate-run, download-artifact, verify, and push that nupkg through OIDC. Verify checks the package id and version and the ganda attestation of the tagged commit's tree. `mode=probe` only logs in. A plain dispatch builds and tests and does not publish. `documentation/developer/guides/releasing.md` describes the flow. This task does not cut a release. `actions: write` is on the `ci` job because the keep-last-two step deletes older `Packages-*` artifacts.
+The release job no longer restores, builds, or packs TimeWarp.Multiavatar. A master push still uploads the Release nupkg as `Packages-<run>` (7-day retention, then the two newest). `release: published` and a confirmed break-glass dispatch (`mode=release` and `confirm=release`) run tag-gate, check-version, locate-run, download-artifact, verify, and push that nupkg through OIDC. Verify checks the package id and version and the ganda attestation of the tagged commit's tree. `mode=probe` only logs in. A plain dispatch builds and tests and does not publish. `documentation/developer/guides/releasing.md` describes the flow. This task does not cut a release. `actions: write` is on the `ci` job because the keep-last-two step deletes older `Packages-*` artifacts. The probe on this branch succeeded: https://github.com/TimeWarpEngineering/timewarp-multiavatar/actions/runs/48338551092.
 
 ### How to validate
 
 Smoke: `./bin/dev build`, then `dotnet run --file tools/dev-cli/dev.cs -- workflow --mode release` on this branch, then `gh workflow run workflow.yml --ref task/020-move-release-workflow-to-the-promote-only-pipeline -f mode=probe`.
 
-Expect: the build succeeds. Release mode prints `Pipeline: tag-gate -> check-version -> locate-run -> download-artifact -> verify -> push` and exits 1 with `Pipeline ABORTED — tag pin mismatch` (v1.0.0-beta.17 is an older commit). It does not restore, build, or pack. The probe run succeeds, logs `Trusted publishing OK`, and does not restore, build, or pack. After merge, `./bin/dev release --dry-run` on a clean master still passes its guards. That command is not run here; this branch is not master.
+Expect: the build succeeds. Release mode prints `Pipeline: tag-gate -> check-version -> locate-run -> download-artifact -> verify -> push` and exits 1 with `Pipeline ABORTED — tag pin mismatch` (v1.0.0-beta.17 is an older commit). It does not restore, build, or pack. The probe run succeeds, logs `Trusted publishing OK`, and does not restore, build, or pack. That probe is https://github.com/TimeWarpEngineering/timewarp-multiavatar/actions/runs/48338551092. After merge, `./bin/dev release --dry-run` on a clean master still passes its guards. That command is not run here; this branch is not master.
 
 - `./bin/dev build` — passed, 0 warnings, 0 errors. Packed `artifacts/packages/TimeWarp.Multiavatar.1.0.0-beta.17.nupkg`.
 - `dotnet run --file tools/dev-cli/dev.cs -- workflow --mode release` — exit 1. Tag pin refused: tag `v1.0.0-beta.17` is `5549e49`, HEAD was `1582df3`. No restore, build, or pack step ran.
+- `gh workflow run workflow.yml --ref task/020-move-release-workflow-to-the-promote-only-pipeline -f mode=probe` — passed. Run https://github.com/TimeWarpEngineering/timewarp-multiavatar/actions/runs/48338551092 concluded success. The `release` job logged in with OIDC and printed `Trusted publishing OK`. The `ci` job, the break-glass check, the rebuild-token step, and `Run release pipeline` were skipped.
 - No test file was added or edited. No test under `tests/` names `WorkflowCommand`. `./bin/dev test` takes no file argument (it runs the whole suite). Not run. CI runs it on the pull request.
 - `./bin/dev deps check` — not run. No package reference changed.
