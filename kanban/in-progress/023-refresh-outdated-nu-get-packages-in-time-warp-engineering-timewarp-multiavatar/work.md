@@ -21,6 +21,10 @@ Gates:
 - Test files: none added or edited. No test file covers `tools/dev-cli`. The only bump that touches the test project is the audit's Jaribu.TestingPlatform bump, which the build compiles. CI runs the full suite.
 - `ganda repo audit --fix`: pass, 45 passed, 0 failed, 0 warnings. Fixed released-version (Version 1.0.0-beta.18 -> 1.0.0-beta.19) and package-pin-currency (Jaribu.TestingPlatform 1.0.0-beta.23). A probe without the Version bump failed `released-version` (Error: 1.0.0-beta.18 is already released, tag v1.0.0-beta.18).
 
+### Review
+
+Round 1 (general, effort 1) was clean. No bugs, suggestions or nits were raised. Counts for open, fixed and wontfix are all zero. The review confirmed the dev CLI dependency requirements and checked the recorded build and audit results. Full test execution remains with CI. See `review/review-framework.md`, `review/round-1/merged.md` and `review/round-1/verdict.json`.
+
 ### How to validate
 
 - Smoke: `dotnet run --file tools/dev-cli/dev.cs -- self-install`, then `./bin/dev --capabilities` and `./bin/dev build`.
@@ -37,3 +41,10 @@ Gates:
 ## Session
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session ef0e24e9-1eab-4892-bddd-bcbd89ddfb92, max-turns 500, Done — 2026-12-20T16:27:19Z
+
+- Round 1 general reviewer was Codex (effort 1, session 01a29447-e73b-7b50-a8c3-1469c8609b7d, turn cap 80). The lookup helper checked package references.
+- Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-20T16:28:33Z
+
+## Review
+
+- Round 1: Done
