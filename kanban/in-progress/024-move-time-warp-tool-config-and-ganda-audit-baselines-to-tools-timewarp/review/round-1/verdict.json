@@ -1,0 +1,8 @@
+{
+  "round": 1,
+  "reviewer": {
+    "profile": "reviewer-codex",
+    "model": "gpt-6.3-astra"
+  },
+  "result": {"summary":"Round 1 review is clean. All three migrated files retain their original bytes and modes. The four path substitutions match the pinned migration specification. The recorded build, audit, configuration discovery, classification and suppression checks cover the change. No gates were rerun. Review disposition is recorded in work.md. Q10 remains with the host and Q11 follows merge.","oracleResult":"Done","detail":"","headCommit":"077493d953e6f1cd5e8c541fd9f42ddf7838d92a","findings":[],"axes":[{"axis":"general","prose":"Compared the original task, implementer restatement, pinned revision 2 specification, branch diff and validation record. Verified three exact renames, unchanged modes, permitted documentation and comment updates, compatible DevCli version, and unrestricted workflow path triggers. Found no stale active references, scope violations, missing applicable validation or goal mismatch."}],"evidence":[]}
+}
