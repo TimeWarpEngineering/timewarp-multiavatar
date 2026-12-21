@@ -33,3 +33,7 @@ Gates run:
 
 - Original: `TimeWarp.Terminal 2.0.0-beta.8 -> 2.0.0-beta.9`. Change: it ends at 2.0.0-beta.10, because `ganda repo audit --fix` pins the latest prerelease (audit fixes are policy). The goal is the same: Terminal is refreshed.
 - Not in the task list: TimeWarp.Nuru and TimeWarp.Nuru.DevCli 4.0.0-beta.26 -> 4.0.0-beta.27. `ganda repo audit --fix` made this change, in the same file and under the same TimeWarp* filter.
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session b5b9c4d7-6eb1-4fc9-a69e-b63e061965a3, max-turns 500, Done — 2026-12-21T19:32:48Z
