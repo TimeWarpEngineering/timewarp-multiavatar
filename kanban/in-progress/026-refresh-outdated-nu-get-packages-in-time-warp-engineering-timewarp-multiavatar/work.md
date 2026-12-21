@@ -29,6 +29,10 @@ Gates run:
 - Test files: none added or edited. `tests/timewarp-multiavatar-tests` is a csproj test project, not standalone runfiles (no `#if !JARIBU_MULTI` guard), and `./bin/dev test` has no `files` parameter, so CI runs it.
 - `ganda repo audit --fix` (2nd run, final tree 1b34462): pass, 45 passed, 0 failed, 0 warnings, and no changes.
 
+### Review disposition
+
+Round 1, effort 1, roster general. Reviewer: Grok 4.7, session 01a29a17-fc95-7d12-bdd0-de77247a1854 (2026-12-22). Scope: `b0432787406b456e69043d46851499732c23439b..04030b2b23f8f843977b29407c23687b061a492e`. The goal restatement matches the task. No findings. Counts: bug 0 open / 0 fixed / 0 wontfix, suggestion 0, nit 0. Disposition: clean. No wontfix and no escalation. Gates were not re-run; the recorded build, self-install, and audit cover the change. Paths: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`, `review/round-1/verdict.json` (host-rendered from this round).
+
 ## Spec corrections
 
 - Original: `TimeWarp.Terminal 2.0.0-beta.8 -> 2.0.0-beta.9`. Change: it ends at 2.0.0-beta.10, because `ganda repo audit --fix` pins the latest prerelease (audit fixes are policy). The goal is the same: Terminal is refreshed.
@@ -37,3 +41,9 @@ Gates run:
 ## Session
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session b5b9c4d7-6eb1-4fc9-a69e-b63e061965a3, max-turns 500, Done — 2026-12-21T19:32:48Z
+- Review oracle: grok session 01a29a17-fc95-7d12-bdd0-de77247a1854 (2026-12-22), effort 1, roster general, round 1, disposition clean
+- Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a29a17-fc95-7d12-bdd0-de77247a1854, max-turns 80, artifacts verdict.json — 2026-12-21T19:36:54Z
+
+## Review
+
+- Round 1: Done
