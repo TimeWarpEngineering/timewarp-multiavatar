@@ -29,3 +29,7 @@ Gates (this tree):
 
 - Smoke: `grep -n '<Version>' source/Directory.Build.props`
 - Expect: `<Version>1.0.0-beta.19</Version>`; `git diff origin/master --stat` shows only files under `kanban/`.
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session c750bd37-da9e-4cf3-90be-e9df88325474, max-turns 500, Done — 2026-12-21T17:26:15Z
