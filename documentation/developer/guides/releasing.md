@@ -40,7 +40,7 @@ pull request has no paths filter either (every pull request reports CI). On a
 pull request, `dev workflow` calls `PullRequestBuildClassifier` and skips the
 build when the diff is only declared non-build paths. `readme.md` and
 `assets/logo.png` are build paths because they are packed into the nupkg
-(`.timewarp/dev.jsonc`).
+(`.tools/timewarp/dev-cli/dev.jsonc`).
 
 `dev release` (DevCli 4.0.0-beta.8 and later) walks first-parent history back
 across kanban-only commits to the newest green `workflow.yml` run when that
@@ -72,7 +72,7 @@ restore, build, or pack the product. It runs:
    `v{Version}`. If the tag already exists, `HEAD` must be that tag's commit
    (tag pin). `HEAD` must be an ancestor of `origin/master` (`fetch-depth: 0`).
    The ganda-audit note on `HEAD`'s tree must verify. With no
-   `attestation.mode` in `.timewarp/dev.jsonc`, release mode requires a valid
+   `attestation.mode` in `.tools/timewarp/dev-cli/dev.jsonc`, release mode requires a valid
    note. `off` skips the check. `warn` prints an advisory and continues.
 2. **Check version.** The shared `check-version` gate runs. None and Partial
    proceed. All aborts ("version already released"). The packable set must be
@@ -142,7 +142,7 @@ failure means the nuget.org policy is missing or does not match this repo and
   `REBUILD_DISPATCH_TOKEN` (org variable `REBUILD_APP_ID`, org secret
   `REBUILD_APP_PRIVATE_KEY`). When the app is not configured, the dispatch warns
   and the site rebuilds on its nightly schedule.
-- **Feeds.** `check-version` reads the feeds in `.timewarp/dev.jsonc`
+- **Feeds.** `check-version` reads the feeds in `.tools/timewarp/dev-cli/dev.jsonc`
   (`checkVersionConfig.feeds`). When that key is absent it reads nuget.org.
   The release job also grants `packages: read` so a configuration that includes
   the org GitHub Packages feed can authenticate with the job token.

@@ -13,7 +13,7 @@
 // passes that only behind confirm=release. mode=probe never calls this command.
 // The pull-request path is the shared PullRequestBuildClassifier, then
 // self-install, clean, build, and test. Repo additions to the classifier live
-// in .timewarp/dev.jsonc under pullRequestBuild.
+// in .tools/timewarp/dev-cli/dev.jsonc under pullRequestBuild.
 #endregion
 
 namespace DevCli.Commands;
