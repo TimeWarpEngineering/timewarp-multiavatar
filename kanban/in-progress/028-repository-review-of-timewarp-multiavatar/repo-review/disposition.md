@@ -135,6 +135,8 @@ Without the run, it would walk back to the last product commit.
 
 ## Owner question
 
+> Steven answered on 2026-12-25: see [decisions.md](decisions.md).
+
 Do the upstream license terms allow this package to be published at all? The upstream text, quoted in RR-build-ci-02,
 forbids re-packaging the existing avatar designs. This is a legal question for the owner, not a dispute about the
 finding, so it is not an `Escalate` and does not park the review. The candidate task for RR-build-ci-02 must state it.

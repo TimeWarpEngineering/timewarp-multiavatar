@@ -8,20 +8,21 @@
 This is a proposal. No task has been filed.
 
 There are 16 tasks: 12 in this repository, one in timewarp-nuru, and three in timewarp-ganda. If only a few are done,
-do T1, T2, and T9 first. They fix the three Violations, and none of them waits on another task here.
+do T2 and T9 first. They fix two of the three Violations, and neither waits on another task here. T1, for the third, was
+turned down.
 
 ## Candidate tasks
 
 | # | Task | Repository | Depends on | Finding |
 |---|------|------------|------------|---------|
-| T1 | State the correct license in the package | here | - | RR-build-ci-02 |
+| T1 | ~~State the correct license in the package~~ Turned down, see [decisions.md](decisions.md) | here | - | RR-build-ci-02 |
 | T2 | Repair the CI workflow: failed good runs, needless runs, old SDK, old actions | here | - | RR-build-ci-01, RR-x-01, RR-build-ci-03, RR-build-ci-10 |
 | T3 | Correct the readme and the NuGet description | here | - | RR-library-07, RR-build-ci-07 |
 | T4 | Test all 288 part and colour combinations against upstream | here | - | RR-library-02 |
 | T5 | Remove the debug output, the `TimeWarp.Terminal` dependency, and dead code from the library | here | - | RR-library-01, RR-library-08 |
 | T6 | Replace the two data loaders with one, and record the data's source | here | T4 | RR-library-05, RR-data-02 |
 | T7 | Give the library a smaller, typed public API | here | T4, T5, T6 | RR-library-03, RR-library-04 |
-| T8 | Turn on the hidden compiler and AOT warnings, and remove duplicate build settings | here | T1, T5 | RR-library-06, RR-build-ci-05, RR-dev-cli-05, RR-build-ci-09 |
+| T8 | Turn on the hidden compiler and AOT warnings, and remove duplicate build settings | here | T5 | RR-library-06, RR-build-ci-05, RR-dev-cli-05, RR-build-ci-09 |
 | T9 | Delete dead dev CLI commands and files | here | A ganda release with ganda task 915, for one of its four parts | RR-dev-cli-02, RR-dev-cli-03, RR-dev-cli-07, RR-build-ci-04 |
 | T10 | Run one pipeline for pull requests and pushes, on the shared `test` route | here | T2, T9 | RR-build-ci-08, RR-dev-cli-06 |
 | T11 | Correct the releasing guide and two Design sentences (extends open task 022) | here | - | RR-dev-cli-08 |
@@ -38,6 +39,8 @@ T1, T3, and T5 change what package users see. One release can carry all three.
 Library paths are relative to `source/timewarp-multiavatar/`. "The workflow" is `.github/workflows/workflow.yml`.
 
 ### T1: license
+
+> Turned down by Steven on 2026-12-25: see [decisions.md](decisions.md).
 
 **Question for the owner, to be stated in the task:** do the upstream license terms allow this package to be published
 at all? The Multiavatar License v1.0 says: "It is not allowed to re-package the existing set of avatar designs, or

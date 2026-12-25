@@ -2,6 +2,10 @@
 
 - Review state and next action: `repo-review/state.md`
 
+## Decisions
+
+Steven answered the owner question and turned down T1, the license change, on 2026-12-25. The reason is in `repo-review/decisions.md`. The other recommendations are not decided yet.
+
 ## Session
 
 - 2026-12-23 inventory unit: claude-opus-5-6 / 147ddf50-7648-44e9-a3f3-d8ff2b3f0945
