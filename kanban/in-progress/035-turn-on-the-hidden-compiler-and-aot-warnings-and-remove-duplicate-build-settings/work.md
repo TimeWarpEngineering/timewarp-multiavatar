@@ -25,7 +25,7 @@ Turn on the hidden compiler and AOT warnings, and remove duplicate build setting
 ## Review
 
 - Round 1: Blocked — open M1
-
+- Round 2: Done
 ## Notes
 
 Task 032 was complete. Both Unlicense declarations remain as required. The CLI already omitted IL2026 and IL3050, leaving 15 suppressed IDs at the start. With the list empty, self-install stopped at compilation with 5 CA1515, 189 CA1849 and 36 CA2007 errors across local and packaged commands. Only these three rules needed exceptions. No CA1303 diagnostic appeared in the CLI or solution, so neither needs a suppression.
@@ -38,6 +38,7 @@ The library now checks Native AOT and trimming compatibility during builds. The 
 ### Review
 
 - Round 1, effort 1, roster general, reviewed 9ea12b9. One open suggestion (M1), no bugs or nits. The fix pass addressed M1 by validating the committed package versions. See `review/round-1/merged.md`.
+- Round 2, effort 1, roster general, reviewed 2501cc5. M1 is fixed and there are no new findings. Final counts are 0 open, 1 fixed and 0 wontfix. Disposition: clean. See `review/round-2/merged.md` and `review/review-framework.md`.
 
 ### How to validate
 
