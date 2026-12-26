@@ -4,7 +4,7 @@
 
 namespace TimeWarp.Multiavatar;
 
-public class Theme
+internal class Theme
 {
     public Dictionary<string, string[]> A { get; init; } = [];
     public Dictionary<string, string[]> B { get; init; } = [];

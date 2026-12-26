@@ -9,6 +9,7 @@
 // the reference to match.
 // Fourteen palettes in upstream 1.0.7 multiavatar.js have more colours than SVG placeholders.
 // Assert their trailing colours directly because they never appear in the rendered SVG.
+// For partial overrides, Binx Bond starts with env 05C (79) and head 06A (13) in SVG order.
 #endregion
 
 namespace TimeWarp.Multiavatar.Tests;
@@ -76,43 +77,54 @@ internal abstract class MultiavatarGenerator_Generate_Given_
     int index = 0;
     for (int type = 0; type < 16; type++)
     {
-      string part = type.ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
-      foreach (char variant in "ABC")
+      foreach (ThemeVariant themeVariant in Enum.GetValues<ThemeVariant>())
       {
-        string theme = variant.ToString();
-        Dictionary<string, string> ver = new() { ["part"] = part, ["theme"] = theme };
-        string svg = MultiavatarGenerator.Generate("Binx Bond", ver: ver);
+        AvatarPartSelection avatarPartSelection = new(type, themeVariant);
+        string svg = MultiavatarGenerator.Generate("Binx Bond", overrideAvatarPartSelection: avatarPartSelection);
         byte[] hash = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(svg));
 
-        $"{part}{theme} {Convert.ToHexStringLower(hash)}".ShouldBe(references[index], $"ver {part}{theme}");
+        $"{avatarPartSelection} {Convert.ToHexStringLower(hash)}".ShouldBe(references[index], $"ver {avatarPartSelection}");
         index++;
       }
     }
   }
 
+  public static Task PartialOverrides_Should_Keep_The_Other_Hash_Value_Per_Layer()
+  {
+    string partOnly = MultiavatarGenerator.Generate("Binx Bond", overrideAvatarPartSelection: new(partNumber: 7));
+    string themeOnly = MultiavatarGenerator.Generate("Binx Bond", overrideAvatarPartSelection: new(themeVariant: ThemeVariant.B));
+
+    partOnly.ShouldStartWith(SvgStart + Layer("07", ThemeVariant.C, "env") + Layer("07", ThemeVariant.A, "head"));
+    themeOnly.ShouldStartWith(SvgStart + Layer("05", ThemeVariant.B, "env") + Layer("06", ThemeVariant.B, "head"));
+    return Task.CompletedTask;
+
+    static string Layer(string part, ThemeVariant themeVariant, string name) =>
+      ColorReplacementService.ReplaceColors(PartTemplates.GetPart(part, name), ThemeService.GetThemeColors(part, themeVariant, name));
+  }
+
   public static Task UnrenderedColours_Should_Equal_Upstream_Themes()
   {
-    Check("05", "A", "mouth", 1, ["#cf9f76"]);
-    Check("05", "B", "mouth", 1, ["#af9f94"]);
-    Check("05", "C", "mouth", 1, ["#cf9f76"]);
-    Check("06", "B", "top", 6, ["none", "none"]);
-    Check("06", "C", "top", 6, ["none", "none"]);
-    Check("07", "B", "clo", 1, ["#ff9809", "#491f49"]);
-    Check("07", "C", "clo", 1, ["#000", "#14fffd"]);
-    Check("11", "A", "top", 2, ["#ffc"]);
-    Check("11", "B", "top", 2, ["#ff90f4"]);
-    Check("11", "C", "top", 2, ["none"]);
-    Check("12", "B", "head", 1, ["none0000"]);
-    Check("13", "A", "mouth", 1, ["#000"]);
-    Check("13", "B", "mouth", 1, ["#000"]);
-    Check("13", "C", "mouth", 1, ["#000"]);
+    Check("05", ThemeVariant.A, "mouth", 1, ["#cf9f76"]);
+    Check("05", ThemeVariant.B, "mouth", 1, ["#af9f94"]);
+    Check("05", ThemeVariant.C, "mouth", 1, ["#cf9f76"]);
+    Check("06", ThemeVariant.B, "top", 6, ["none", "none"]);
+    Check("06", ThemeVariant.C, "top", 6, ["none", "none"]);
+    Check("07", ThemeVariant.B, "clo", 1, ["#ff9809", "#491f49"]);
+    Check("07", ThemeVariant.C, "clo", 1, ["#000", "#14fffd"]);
+    Check("11", ThemeVariant.A, "top", 2, ["#ffc"]);
+    Check("11", ThemeVariant.B, "top", 2, ["#ff90f4"]);
+    Check("11", ThemeVariant.C, "top", 2, ["none"]);
+    Check("12", ThemeVariant.B, "head", 1, ["none0000"]);
+    Check("13", ThemeVariant.A, "mouth", 1, ["#000"]);
+    Check("13", ThemeVariant.B, "mouth", 1, ["#000"]);
+    Check("13", ThemeVariant.C, "mouth", 1, ["#000"]);
 
     return Task.CompletedTask;
 
-    static void Check(string part, string theme, string layer, int rendered, string[] expected)
+    static void Check(string part, ThemeVariant themeVariant, string layer, int rendered, string[] expected)
     {
-      string[] colours = ThemeService.GetThemeColors(part, theme, layer);
-      colours[rendered..].ShouldBe(expected, $"{part}{theme}/{layer}");
+      string[] colours = ThemeService.GetThemeColors(part, themeVariant, layer);
+      colours[rendered..].ShouldBe(expected, $"{part}{themeVariant}/{layer}");
     }
   }
 }

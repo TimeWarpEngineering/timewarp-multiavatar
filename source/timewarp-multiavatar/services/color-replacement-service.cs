@@ -8,7 +8,7 @@
 
 namespace TimeWarp.Multiavatar;
 
-public static partial class ColorReplacementService
+internal static partial class ColorReplacementService
 {
     public static string ReplaceColors(string svgString, string[] colors)
     {

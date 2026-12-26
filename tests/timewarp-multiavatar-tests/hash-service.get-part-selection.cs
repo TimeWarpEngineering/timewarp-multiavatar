@@ -20,10 +20,19 @@ internal abstract class HashService_GetPartSelection_Given_
   [Input("50", "08B")]
   [Input("67", "15B")]
   [Input("68", "00C")]
+  [Input("83", "07C")]
   [Input("99", "15C")]
   public static Task TwoDigits_Should_Return_Upstream_Selection(string digits, string expected)
   {
-    HashService.GetPartSelection(digits).ShouldBe(expected);
+    HashService.GetPartSelection(digits).ToString().ShouldBe(expected);
+    return Task.CompletedTask;
+  }
+
+  public static Task InvalidOverrides_Should_Throw_At_Construction()
+  {
+    Should.Throw<ArgumentOutOfRangeException>(() => new AvatarPartSelection(-1));
+    Should.Throw<ArgumentOutOfRangeException>(() => new AvatarPartSelection(16));
+    Should.Throw<ArgumentOutOfRangeException>(() => new AvatarPartSelection(themeVariant: (ThemeVariant)3));
     return Task.CompletedTask;
   }
 }
