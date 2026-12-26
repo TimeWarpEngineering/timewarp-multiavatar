@@ -10,50 +10,9 @@ namespace TimeWarp.Multiavatar;
 
 public static class ThemeService
 {
-    private static readonly Dictionary<string, Theme> Themes = [];
-    
-    static ThemeService()
-    {
-        LoadThemes();
-    }
-    
-    private static void LoadThemes()
-    {
-        Assembly assembly = typeof(ThemeService).Assembly;
-        string[] resourceNames = assembly.GetManifestResourceNames();
-        
-        string[] themeResources =
-        [
-            .. resourceNames.Where(name =>
-                name.StartsWith("TimeWarp.Multiavatar.data.themes.", StringComparison.Ordinal) &&
-                name.EndsWith(".json", StringComparison.Ordinal))
-        ];
-        
-        if (themeResources.Length == 0)
-        {
-            throw new InvalidOperationException(
-                "No theme resources found. Ensure Data/themes/*.json files are embedded as resources.");
-        }
-        
-        foreach (string resourceName in themeResources)
-        {
-            string fileName = resourceName.Split('.').Last(item => item.Contains('-', StringComparison.Ordinal));
-            string themeNumber = fileName.Split('-')[0];
-            
-            using Stream? stream = assembly.GetManifestResourceStream(resourceName);
-            if (stream == null) continue;
-            
-            using StreamReader streamReader = new(stream);
-            string json = streamReader.ReadToEnd();
-            Theme? theme = JsonSerializer.Deserialize(json, MultiavatarJsonContext.Default.Theme);
-            
-            if (theme != null)
-            {
-                Themes[themeNumber] = theme;
-            }
-        }
-    }
-    
+    private static readonly Dictionary<string, Theme> Themes =
+        AvatarDataLoader.Load("themes", MultiavatarJsonContext.Default.Theme);
+
     public static Theme? GetTheme(string themeNumber)
     {
         return Themes.TryGetValue(themeNumber, out Theme? theme) ? theme : null;

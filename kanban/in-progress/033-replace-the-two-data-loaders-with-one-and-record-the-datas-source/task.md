@@ -10,8 +10,8 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-library-05:** Template loader: main lookup never matches, fallback does the work; loader duplicated because each type is split over two files.
-- [ ] **RR-data-02:** Evidence gap: no record of the data's source; one template placeholder differs from upstream, with no visible effect.
+- [x] **RR-library-05:** Template loader: main lookup never matches, fallback does the work; loader duplicated because each type is split over two files.
+- [x] **RR-data-02:** Evidence gap: no record of the data's source; one template placeholder differs from upstream, with no visible effect.
 
 ## What to do
 
