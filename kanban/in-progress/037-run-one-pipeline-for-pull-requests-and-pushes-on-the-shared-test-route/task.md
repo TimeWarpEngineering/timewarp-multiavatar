@@ -11,8 +11,8 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-build-ci-08:** Pull requests and master pushes run two different pipelines.
-- [ ] **RR-dev-cli-06:** `build`, `test`, and `workflow` repeat the same plumbing; DevCli ships a shared `test` route.
+- [x] **RR-build-ci-08:** Pull requests and master pushes run two different pipelines.
+- [x] **RR-dev-cli-06:** `build`, `test`, and `workflow` repeat the same plumbing; DevCli ships a shared `test` route.
 
 ## What to do
 

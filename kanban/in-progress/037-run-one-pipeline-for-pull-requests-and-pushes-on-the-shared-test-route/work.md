@@ -1,0 +1,45 @@
+## Session
+
+- Task 037, implementer-codex, 2026-12-27.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T18:46:42Z
+
+## Goal (implementer restatement)
+
+Run one pipeline for pull requests and pushes, on the shared `test` route
+
+- 029
+- 036
+- **RR-build-ci-08:** Pull requests and master pushes run two different pipelines.
+- **RR-dev-cli-06:** `build`, `test`, and `workflow` repeat the same plumbing; DevCli ships a shared `test` route.
+- Let a push run `dev workflow --mode merge`, and delete the restore, build, and test steps (lines 75-91).
+- Opt in to DevCli's shared `test` route, with a small `IDevTestRunner` that calls `dotnet test`. Delete the local `test-command.cs`. This drops `dev test --quiet`, which has no known caller.
+- Move the coverage options into that runner, or coverage is lost. Keep the step that uploads coverage, because the audit check `ci-code-coverage` requires it.
+- Put the repeated repository root lookup in one helper, and let `dev build --quiet` return the real exit code.
+- **New, cost:** `dev workflow` also installs the dev CLI (`workflow-command.cs:87-88`), so each push run takes longer. task 029 comes first, so only product pushes pay for it.
+- **Done when:** a push run uploads both the package and the coverage file.
+- **Where:** `.github/workflows/workflow.yml:69-91`, `tools/dev-cli/endpoints/workflow-command.cs:12`
+- **Fix:** let the push run `dev workflow --mode merge`, and move the coverage options into `dev test`. Then delete the three YAML steps.
+- **Where:** `endpoints/build-command.cs:46-59`, `endpoints/build-command.cs:86-111`, `endpoints/test-command.cs:42-55`, `endpoints/test-command.cs:65-87`, `endpoints/workflow-command.cs:97-111`
+- **Fix:** opt in to the shared `test` route and delete `endpoints/test-command.cs`. This needs a small `IDevTestRunner` that calls `dotnet test`, because the ready-made Jaribu runner starts runfiles and these tests are a project. Fold the root lookup into one helper.
+- Check that each place still looks as described before changing it. The review read snapshot d6f2ea3ec.
+- Change only what this card names. Stop before a release.
+
+## Notes
+
+- Confirmed the separate YAML pipeline, duplicated root checks and quiet failure code on the claimed tree. Tasks 029 and 036 are present.
+- The project uses Jaribu on Microsoft.Testing.Platform. Its help lists class, method and tag selectors. A trial with `--filter` failed with unknown option, so the shared route now rejects it before execution. Individual .cs files lack the standalone guard and the runner directs callers to `--filter-class`.
+- Keep standalone test runs able to build. The Release test command uses incremental compilation after the workflow build.
+
+## Results
+
+Master pushes and merge dispatches now run the same dev workflow as pull requests. The shared test route runs the Release test project and produces Cobertura coverage. A missing coverage artifact now fails the upload. The master-only package upload and release flow are unchanged. Build and workflow share repository discovery, and quiet builds preserve the child exit code.
+
+### How to validate
+
+- `dotnet run --file tools/dev-cli/dev.cs -- self-install` passed after adding the shared route's diagnostics import and using Amuru and Terminal.
+- `./bin/dev build` passed with zero warnings and errors. Verified the Release nupkg archive under `artifacts/packages`.
+- `./bin/dev test --filter-class HashService_GenerateHash` passed all three cases in `tests/timewarp-multiavatar-tests/hash-service.generate-hash.cs`. Verified class data in `artifacts/coverage/coverage.cobertura.xml`. No test files changed or directly cover the CLI. CI runs the full project.
+- Smoke with a temporary dotnet stub returning 37 confirmed `./bin/dev build --quiet` printed the failure and returned 37. The previous CLI returned 1.
+- Smoke with `./bin/dev test --filter x` confirmed exit 1 before execution. A project source file passed individually also returned 1.
+- Smoke on the next product push to master by inspecting its CI run. Expect the merge workflow to upload both `Packages-<run number>` with the nupkg and `coverage` with coverage.cobertura.xml. Hosted uploads remain unverified locally.
+- `ganda repo audit --fix` passed with 47 checks, zero failures and two advisory warnings. The package project URL returned HTTP 404 and the .editorconfig pattern for _Imports.cs matched no file.
