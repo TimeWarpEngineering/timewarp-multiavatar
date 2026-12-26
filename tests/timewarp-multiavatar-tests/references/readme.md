@@ -29,12 +29,13 @@ used.
 | `timewarp-multiavatar.svg` | `multiavatar('timewarp-multiavatar')` |
 | `non-ascii.svg` | `multiavatar('Ünïcødé 漢字 🙂')` |
 | `binx-bond.sans-env.svg` | `multiavatar('Binx Bond', true)` |
-| `binx-bond.ver-11c.svg` | `multiavatar('Binx Bond', false, { part: '11', theme: 'C' })` |
+| `ver.sha256` | SHA-256 of the UTF-8 output of `multiavatar('Binx Bond', false, { part, theme })` |
 
 Upstream returns `''` for an empty input; the test asserts that directly.
 
-Each avatar takes its six parts from several avatar types. Between them these inputs use parts from
-all 16 avatar types and all three theme variants (A, B, C).
+Each line of `ver.sha256` pairs an override such as `00A` with its digest. Each override forces all
+six layers to use the same part number and theme. The 16 numbers (`00` through `15`) and three
+themes (A, B, C) cover all 288 layer and colour combinations.
 
 ## Regenerate
 

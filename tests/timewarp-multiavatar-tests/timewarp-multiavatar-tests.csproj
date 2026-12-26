@@ -17,8 +17,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Upstream reference SVGs (see references/readme.md) are read from the output directory. -->
+    <!-- Upstream reference SVGs and hashes (see references/readme.md) are read from the output directory. -->
     <None Include="references/*.svg" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="references/ver.sha256" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
