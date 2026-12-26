@@ -6,7 +6,7 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-dev-cli-08:** Documentation drift: releasing guide version bump (open task 022) and two Design sentences.
+- [x] **RR-dev-cli-08:** Documentation drift: releasing guide version bump (open task 022) and two Design sentences.
 
 ## What to do
 

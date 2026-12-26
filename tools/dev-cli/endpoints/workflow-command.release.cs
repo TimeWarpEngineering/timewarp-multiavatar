@@ -2,8 +2,8 @@
 // Release mode of the workflow command: promote the CI Packages artifact and push it.
 #endregion
 #region Design
-// Same Handler as workflow-command.cs. Six steps, then an isolated nupkg push
-// and a best-effort site rebuild dispatch. A dispatch failure does not fail a
+// Same Handler as workflow-command.cs. Step 6 pushes the isolated nupkg,
+// then requests a best-effort site rebuild. A dispatch failure does not fail a
 // release that already pushed. Locally gh's stored auth suffices. In Actions
 // the job token cannot reach another repo, so REBUILD_DISPATCH_TOKEN is used
 // as GH_TOKEN for that call only.
