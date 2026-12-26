@@ -18,3 +18,7 @@ Steven answered the owner question and turned down T1, the license change, on 20
 - 2026-12-23 challenge round 2: grok-4.7 / 01a2a2e6-2df3-7700-b42c-350a07bc6de8 — repo-review/challenge/round-2/grok-4.7-01a2a2e6-2df3-7700-b42c-350a07bc6de8.md
 - 2026-12-23 disposition unit: claude-opus-5-6 / aa824708-898b-4ca1-9810-83b4645a446e
 - 2026-12-23 recommendations unit: claude-opus-5-6 / 7e833b2f-8b4e-4ea9-b76e-6128f044a1c0 — repo-review/recommendations.md
+
+## Blocked
+
+waiting on Steven: decisions recorded, ready to close
