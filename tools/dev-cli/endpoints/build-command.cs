@@ -3,7 +3,6 @@
 #endregion
 #region Design
 // Discovers the repository root dynamically using Git.FindRoot()
-// Handler stores BuildCommand and CancellationToken as fields so private methods take no parameters
 // Streams MSBuild output via Amuru RunAsync by default; --quiet uses CaptureAsync
 #endregion
 
@@ -18,9 +17,6 @@ public sealed class BuildCommand : ICommand<Unit>
   public sealed class Handler : IRequestHandler<BuildCommand, Unit>
   {
     private readonly ITerminal Terminal;
-    private BuildCommand BuildCommand = null!;
-    private CancellationToken CancellationToken;
-    private string RepoRoot = null!;
 
     public Handler(ITerminal terminal)
     {
@@ -29,68 +25,37 @@ public sealed class BuildCommand : ICommand<Unit>
 
     public async ValueTask<Unit> Handle(BuildCommand command, CancellationToken cancellationToken)
     {
-      BuildCommand = command;
-      CancellationToken = cancellationToken;
+      ArgumentNullException.ThrowIfNull(command);
+      if (RepositoryRoot.Find(Terminal) is not string root) return Unit.Value;
 
-      if (!FindRepoRoot()) return Unit.Value;
-      if (!await BuildAsync()) return Unit.Value;
-
-      Terminal.WriteLine("\nBuild completed successfully!".Green());
-      return Unit.Value;
-    }
-
-    private bool FindRepoRoot()
-    {
-      string? root = Git.FindRoot();
-      if (root is null)
-      {
-        Terminal.WriteErrorLine("Error: could not find repository root.");
-        Environment.ExitCode = 1;
-        return false;
-      }
-
-      RepoRoot = root;
-      Terminal.WriteLine($"Building repository at {RepoRoot}...");
-      return true;
-    }
-
-    private async Task<bool> BuildAsync()
-    {
-      Terminal.WriteLine("\nBuilding...");
+      Terminal.WriteLine($"Building repository at {root}...");
       CommandResult commandResult = DotNet.Build()
         .WithConfiguration("Release")
-        .WithWorkingDirectory(RepoRoot)
+        .WithWorkingDirectory(root)
         .WithNoValidation()
         .Build();
 
-      return await ExecuteAsync(commandResult, "Build failed!");
-    }
-
-    private async Task<bool> ExecuteAsync(CommandResult commandResult, string failureMessage)
-    {
-      if (BuildCommand.Quiet)
+      int exitCode;
+      if (command.Quiet)
       {
-        CommandOutput commandOutput = await commandResult.CaptureAsync(CancellationToken);
-        if (!commandOutput.Success)
-        {
-          Terminal.WriteErrorLine(commandOutput.Combined);
-          Terminal.WriteErrorLine(failureMessage.Red());
-          Environment.ExitCode = 1;
-          return false;
-        }
-
-        return true;
+        CommandOutput commandOutput = await commandResult.CaptureAsync(cancellationToken);
+        exitCode = commandOutput.ExitCode;
+        if (exitCode != 0) Terminal.WriteErrorLine(commandOutput.Combined);
+      }
+      else
+      {
+        exitCode = await commandResult.RunAsync(cancellationToken);
       }
 
-      int exitCode = await commandResult.RunAsync(CancellationToken);
       if (exitCode != 0)
       {
-        Terminal.WriteErrorLine(failureMessage.Red());
+        Terminal.WriteErrorLine("Build failed!".Red());
         Environment.ExitCode = exitCode;
-        return false;
+        return Unit.Value;
       }
 
-      return true;
+      Terminal.WriteLine("\nBuild completed successfully!".Green());
+      return Unit.Value;
     }
   }
 }

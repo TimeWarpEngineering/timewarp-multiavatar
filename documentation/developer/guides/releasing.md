@@ -25,9 +25,10 @@ again.
 ### 1. Bump the version and merge to master
 
 Open a pull request that changes `<Version>` in `source/Directory.Build.props`.
-After it merges, the `push` event runs `workflow.yml`:
-
-`restore → build (Release) → test → upload Packages-{run_number}`
+After it merges, `workflow.yml` runs `dev workflow --mode merge` on the push
+to `master`. The workflow installs the dev CLI, cleans the workspace, builds
+in Release, and runs the tests. The `ci` job then uploads the `coverage` artifact
+followed by `Packages-{run_number}`.
 
 The Release build writes `TimeWarp.Multiavatar.{Version}.nupkg` to
 `artifacts/packages`. On success, and only for a push to `master`, the `ci` job

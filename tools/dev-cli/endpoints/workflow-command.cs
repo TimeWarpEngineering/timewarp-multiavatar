@@ -1,5 +1,6 @@
 #region Purpose
-// CI workflow command: pull requests build and test; release promotes the CI artifact.
+// Pull requests, pushes, and merge dispatches share the build and test pipeline.
+// Release mode promotes the package artifact from a successful master push.
 #endregion
 #region Design
 // Release mode never restores, builds, or packs the product. It promotes the
@@ -11,7 +12,7 @@
 // stray sibling cannot ride along.
 // workflow_dispatch maps to merge unless --mode release is passed. workflow.yml
 // passes that only behind confirm=release. mode=probe never calls this command.
-// The pull-request path is the shared PullRequestBuildClassifier, then
+// Pull requests and pushes use the shared PullRequestBuildClassifier, then
 // self-install, clean, build, and test. Repo additions to the classifier live
 // in .tools/timewarp/dev-cli/dev.jsonc under pullRequestBuild.
 #endregion
@@ -68,7 +69,9 @@ public sealed partial class WorkflowCommand : ICommand<Unit>
         Terminal.WriteLine($"Detected GITHUB_EVENT_NAME: {displayEventName} -> Mode: {ciMode}");
       }
 
-      if (!FindRepoRoot()) return Unit.Value;
+      if (RepositoryRoot.Find(Terminal) is not string root) return Unit.Value;
+      RepoRoot = root;
+      DevBin = Path.Combine(RepoRoot, "bin", OperatingSystem.IsWindows() ? "dev.exe" : "dev");
 
       if (ciMode == CiMode.Release)
       {
@@ -92,22 +95,6 @@ public sealed partial class WorkflowCommand : ICommand<Unit>
 
       Terminal.WriteLine("\nWorkflow completed successfully!".Green());
       return Unit.Value;
-    }
-
-    private bool FindRepoRoot()
-    {
-      string? root = Git.FindRoot();
-      if (root is null)
-      {
-        Terminal.WriteErrorLine("Error: could not find repository root.");
-        Environment.ExitCode = 1;
-        return false;
-      }
-
-      RepoRoot = root;
-      string binaryName = OperatingSystem.IsWindows() ? "dev.exe" : "dev";
-      DevBin = Path.Combine(RepoRoot, "bin", binaryName);
-      return true;
     }
 
     private async Task<bool> SelfInstallAsync()
