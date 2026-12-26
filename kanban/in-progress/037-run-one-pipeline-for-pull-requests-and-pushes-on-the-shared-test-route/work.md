@@ -2,6 +2,7 @@
 
 - Task 037, implementer-codex, 2026-12-27.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T18:46:42Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session d99b9ae9-ccbb-426a-8f8a-ba1f05bcc90e, max-turns 120, artifacts verdict.json — 2026-12-26T18:48:23Z
 
 ## Goal (implementer restatement)
 
@@ -23,6 +24,10 @@ Run one pipeline for pull requests and pushes, on the shared `test` route
 - **Fix:** opt in to the shared `test` route and delete `endpoints/test-command.cs`. This needs a small `IDevTestRunner` that calls `dotnet test`, because the ready-made Jaribu runner starts runfiles and these tests are a project. Fold the root lookup into one helper.
 - Check that each place still looks as described before changing it. The review read snapshot d6f2ea3ec.
 - Change only what this card names. Stop before a release.
+
+## Review
+
+- Round 1: Blocked — open M1, M2
 
 ## Notes
 
