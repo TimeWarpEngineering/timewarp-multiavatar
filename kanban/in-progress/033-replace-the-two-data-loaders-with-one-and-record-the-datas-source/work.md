@@ -2,6 +2,7 @@
 
 - Implementation: ganda session 4101761 (2026-12-27).
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T19:16:02Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 2fe3c2c3-2b83-4897-8479-ca75cc8e5a89, max-turns 80, artifacts verdict.json — 2026-12-26T19:17:07Z
 
 ## Goal (implementer restatement)
 
@@ -17,6 +18,10 @@
 - The task 031 test passes unchanged.
 - Change only what this card names. Stop before a release.
 
+## Review
+
+- Round 1: Done
+
 ## Notes
 
 Confirmed both loaders still skipped null streams and results. The template loader tried the hyphenated path first. The assembly embeds the directory as `svg_templates`. Task 028's data comparison identifies the five `#111;` placeholders on line 7 of `15-meta.json`. The reference script generates SVGs and hashes and gives no import history for the data.
@@ -24,6 +29,13 @@ Confirmed both loaders still skipped null streams and results. The template load
 ## Results
 
 PartTemplates and ThemeService now share one internal loader that reads the embedded JSON directly using source-generated metadata. It reports missing resources, unavailable streams and null JSON results. The Design notes record the comparison with @multiavatar/multiavatar 1.0.7 and explain why the five placeholder differences disappear during rendering. All 32 data files and the task 031 tests are unchanged.
+
+### Review disposition
+
+- Rounds: 1. Effort 1, roster `general` (reviewer claude-opus-5-6).
+- Findings: 0 bug, 0 suggestion, 0 nit. Disposition: `clean`.
+- The restatement matches the task. No misread.
+- Files: `review/review-framework.md`, `review/round-1/`.
 
 ### How to validate
 
