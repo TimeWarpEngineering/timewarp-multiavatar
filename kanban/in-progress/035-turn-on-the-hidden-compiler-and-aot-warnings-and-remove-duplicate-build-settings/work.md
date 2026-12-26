@@ -2,6 +2,7 @@
 
 - Implementation by Codex, 2026-12-26 UTC
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T19:38:28Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 0747a58b-2501-4364-9d8d-522ec82dba0c, max-turns 80, artifacts verdict.json — 2026-12-26T19:40:15Z
 
 ## Goal (implementer restatement)
 
@@ -20,6 +21,10 @@ Turn on the hidden compiler and AOT warnings, and remove duplicate build setting
 - Change only what this card names. Stop before a release.
 - Leave the license lines in both props files alone.
 
+## Review
+
+- Round 1: Blocked — open M1
+
 ## Notes
 
 Task 032 was complete. Both Unlicense declarations remain as required. The CLI already omitted IL2026 and IL3050, leaving 15 suppressed IDs at the start. With the list empty, self-install stopped at compilation with 5 CA1515, 189 CA1849 and 36 CA2007 errors across local and packaged commands. Only these three rules needed exceptions. No CA1303 diagnostic appeared in the CLI or solution, so neither needs a suppression.
@@ -27,6 +32,10 @@ Task 032 was complete. Both Unlicense declarations remain as required. The CLI a
 ## Results
 
 The library now checks Native AOT and trimming compatibility during builds. The SDK selects warning level 11 for net11.0. The dev CLI retains three documented exceptions out of 15, with all IL diagnostics enabled. Removed duplicate build settings and the redundant documentation placeholder, and reduced the suppression baseline.
+
+### Review
+
+- Round 1, effort 1, roster general, reviewed 9ea12b9. One open suggestion (M1), no bugs or nits. Disposition is pending a fix pass. See `review/round-1/merged.md`.
 
 ### How to validate
 
