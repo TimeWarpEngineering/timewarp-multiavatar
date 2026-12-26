@@ -20,6 +20,7 @@ Give the library a smaller, typed public API.
 
 Task 034 combines both breaks in the beta API. The loaders moved in 033. The trailing-colour regression still calls ThemeService directly. No test calls GetAllParts.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T19:25:35Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 4d81c129-b3bd-4fb9-8ad2-703dce1c3cde, max-turns 120, artifacts verdict.json — 2026-12-26T19:27:07Z
 
 ## Spec corrections
 
@@ -29,6 +30,12 @@ Task 034 combines both breaks in the beta API. The loaders moved in 033. The tra
 
 HashService now returns a validated AvatarPartSelection that prints the same two digits and theme letter used by ganda. Generate accepts the same type and uses each layer’s hash for omitted values. This beta API change removes AvatarPart and GetAllParts and makes the template, palette and colour helpers internal. The test assembly retains access to check otherwise invisible palette entries.
 
+### Review disposition
+
+- Round 1, effort 2, roster `general`, reviewed at badc6f8. Findings: 0 bug, 0 suggestion, 0 nit. Disposition: `clean`.
+- Read from source, not run: `ganda multiavatar --output-hash` interpolates the `GetPartSelection` result, so it needs no source change. The other org callers found, in timewarp-architecture and timewarp-dev-tools-app, pass only the input.
+- Files: `review/review-framework.md`, `review/round-1/merged.md`.
+
 ### How to validate
 
 - Smoke with `./bin/dev build`. Passed with zero warnings and zero errors.
@@ -36,3 +43,7 @@ HashService now returns a validated AvatarPartSelection that prints the same two
 - `hash-service.get-part-selection.cs` via `./bin/dev test --filter-class HashService_GetPartSelection_Given_` passed 9 tests. Expect 83 to print 07C and invalid numbers and variants to throw at construction.
 - `multiavatar-generator.generate.cs` via `./bin/dev test --filter-class MultiavatarGenerator_Generate_Given_` passed 14 tests. Expect byte-identical upstream SVGs, all 48 override hashes and independent part and theme overrides.
 - `ganda repo audit --fix` passed 47 checks with zero failures. Two unrelated advisories remain. The package project URL returned 404 and the `_Imports.cs` pattern in `.editorconfig` matches no file.
+
+## Review
+
+- Round 1: Done
