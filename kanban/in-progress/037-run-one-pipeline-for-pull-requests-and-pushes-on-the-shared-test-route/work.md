@@ -29,7 +29,7 @@ Run one pipeline for pull requests and pushes, on the shared `test` route
 ## Review
 
 - Round 1: Blocked — open M1, M2
-
+- Round 2: Done
 ## Notes
 
 - Confirmed the separate YAML pipeline, duplicated root checks and quiet failure code on the claimed tree. Tasks 029 and 036 are present.
@@ -58,3 +58,9 @@ Master pushes and merge dispatches now run the same dev workflow as pull request
 - No test files changed or were named in the findings. This pass changed only documentation and comments.
 - Smoke checked the CI steps with Python and PyYAML. The merge command, coverage directory and package artifact name matched the guide in the expected order.
 - `ganda repo audit --fix` passed 47 checks with zero failures. The package URL and unmatched path warnings remain.
+
+### Review disposition
+
+- Clean after 2 rounds. Roster: general (effort 2 in round 1, effort 1 in round 2).
+- Final counts: 0 open, 2 fixed (M1 suggestion, M2 nit), 0 wontfix. Round 2 raised no new findings.
+- Records: `review/review-framework.md`, `review/round-1/`, `review/round-2/`.
