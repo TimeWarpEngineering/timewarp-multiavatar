@@ -1,13 +1,13 @@
 #region Purpose
-// Verifies that any code samples in the repository compile
+// Report that the repository has no samples
 #endregion
 #region Design
-// Stub command for sample verification
+// Keep the route until a released ganda audit supports opting out (task 036).
 #endregion
 
 namespace DevCli.Commands;
 
-[NuruRoute("verify-samples", Description = "Verify code samples compile")]
+[NuruRoute("verify-samples", Description = "Report sample availability")]
 public sealed class VerifySamplesCommand : ICommand<Unit>
 {
   public sealed class Handler : IRequestHandler<VerifySamplesCommand, Unit>
@@ -21,8 +21,7 @@ public sealed class VerifySamplesCommand : ICommand<Unit>
 
     public ValueTask<Unit> Handle(VerifySamplesCommand command, CancellationToken cancellationToken)
     {
-      Terminal.WriteLine("Verifying samples...");
-      Terminal.WriteLine("Samples verified successfully!");
+      Terminal.WriteLine("No samples in this repository");
       return ValueTask.FromResult(Unit.Value);
     }
   }
