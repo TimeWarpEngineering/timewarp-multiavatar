@@ -2,6 +2,7 @@
 
 - Implementation: task 029, Codex (2026-12-27)
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T17:50:30Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session fedf45c9-00ec-42a7-bd3e-ea36c2ea9279, max-turns 80, artifacts verdict.json — 2026-12-26T17:53:35Z
 
 ## Goal (implementer restatement)
 
@@ -23,6 +24,10 @@ Repair the CI workflow.
 - Check that each place still looks as described before changing it. The review read snapshot d6f2ea3ec.
 - Change only what this card names. Stop before a release.
 
+## Review
+
+- Round 1: Done
+
 ## Notes
 
 - Verified the four findings against the claimed workflow and guide. GitHub reported latest releases checkout v7.0.1, setup-dotnet v6.1.0 and upload-artifact v7.0.2.
@@ -39,3 +44,10 @@ Master pushes that change only kanban files skip CI. Pull requests keep reportin
 - Smoke after merge — Inspect Actions for the next kanban-only and product pushes to master.
 - Expect no run for the kanban-only push and green CI using a released 11.0.x SDK with a seven-day Packages-* artifact for the product push. Live trigger verification requires the changed workflow on master.
 - `ganda repo audit --fix` passed with 47 checks, zero failures and two advisories. The package project URL returned HTTP 404 and the `_Imports.cs` pattern at `.editorconfig:11` matched no file.
+
+### Review disposition
+
+- Round 1, effort 1, roster `general`, commit a62d17a. Disposition: accepted-exceptions, with 0 open findings.
+- Counts: 0 bugs, 0 suggestions, 1 nit (`wontfix`).
+- M1 (nit, `wontfix`): `actions/create-github-app-token@v2` in the release job still targets Node 20. The card names only `checkout`, `setup-dotnet` and `upload-artifact`, and says to change only what it names. Decided by the reviewer.
+- Review files: `review/review-framework.md` and `review/round-1/`.
