@@ -32,15 +32,19 @@ Task 032 was complete. Both Unlicense declarations remain as required. The CLI a
 ## Results
 
 The library now checks Native AOT and trimming compatibility during builds. The SDK selects warning level 11 for net11.0. The dev CLI retains three documented exceptions out of 15, with all IL diagnostics enabled. Removed duplicate build settings and the redundant documentation placeholder, and reduced the suppression baseline.
+`ganda repo audit --fix` updated TimeWarp.Nuru and TimeWarp.Nuru.DevCli to 4.0.0-beta.31, TimeWarp.Amuru and TimeWarp.Amuru.Tools to 3.0.0-beta.18, TimeWarp.Build.Tasks to 2.0.1-beta.5 and TimeWarp.Jaribu.TestingPlatform to 1.0.0-beta.27. The Release build and all 26 tests passed with these pins.
 
 ### Review
 
-- Round 1, effort 1, roster general, reviewed 9ea12b9. One open suggestion (M1), no bugs or nits. Disposition is pending a fix pass. See `review/round-1/merged.md`.
+- Round 1, effort 1, roster general, reviewed 9ea12b9. One open suggestion (M1), no bugs or nits. The fix pass addressed M1 by validating the committed package versions. See `review/round-1/merged.md`.
 
 ### How to validate
 
 - Smoke with `dotnet run --file tools/dev-cli/dev.cs -- self-install`. Expect the native CLI in bin. Passed after restoring the three documented exceptions.
-- `./bin/dev build` passed in Release with zero warnings and zero errors. Expect the library package and test assembly to build.
+- `./bin/dev build` passed in Release with zero warnings and zero errors. Expect the library package and test assembly to build. The restored test project’s `obj/project.assets.json` confirmed Build.Tasks 2.0.1-beta.5 and Jaribu.TestingPlatform 1.0.0-beta.27.
 - `dotnet msbuild source/*/*.csproj -p:Configuration=Release -getProperty:WarningLevel,EnableNETAnalyzers,IsAotCompatible,EnableAotAnalyzer,EnableTrimAnalyzer,ManagePackageVersionsCentrally,NoWarn` confirmed level 11, all five switches true and only SDK defaults 1701 and 1702 in NoWarn.
-- No production source or test file changed. No targeted test run applies.
+- These files lack the `#if !JARIBU_MULTI` standalone guard. The repository runner rejects file paths, so run the following class filters in sequence. Expect no failures or skips.
+- `hash-service.generate-hash.cs` — `./bin/dev test --filter-class HashService_GenerateHash_Given_` passed 3/3.
+- `hash-service.get-part-selection.cs` — `./bin/dev test --filter-class HashService_GetPartSelection_Given_` passed 9/9.
+- `multiavatar-generator.generate.cs` — `./bin/dev test --filter-class MultiavatarGenerator_Generate_Given_` passed 14/14.
 - `ganda repo audit --fix` passed 47 checks with zero failures. Two advisories remain outside this card, the package project URL returned HTTP 404 and the _Imports.cs pattern in .editorconfig matched no files.
