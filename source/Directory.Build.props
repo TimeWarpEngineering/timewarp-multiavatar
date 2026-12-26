@@ -4,12 +4,12 @@
 
   <PropertyGroup Label="Packaging">
     <IsPackable>true</IsPackable>
-    <!-- Same directory the master push upload reads. A Release build
-         (./bin/dev build, and the push job's dotnet build) writes the nupkg here. -->
+    <!-- On a master push, dev workflow calls dev build in Release.
+         The package upload reads the nupkg from this directory. -->
     <PackageOutputPath>$(PackagesDirectory)</PackageOutputPath>
   </PropertyGroup>
-  <!-- Pack only Release builds. Tests reference this library and build it in
-       Debug. An unconditional GeneratePackageOnBuild would rewrite the Release
+  <!-- Pack only Release builds. A Debug build of the test project also
+       builds this library in Debug. An unconditional GeneratePackageOnBuild would rewrite the Release
        nupkg in artifacts/packages, and the master push would upload that Debug
        package (timewarp-terminal / timewarp-nuru task 503). -->
   <PropertyGroup Label="Release-only packing">

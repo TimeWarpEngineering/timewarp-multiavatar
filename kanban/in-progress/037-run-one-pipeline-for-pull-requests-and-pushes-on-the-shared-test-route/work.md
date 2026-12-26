@@ -48,3 +48,12 @@ Master pushes and merge dispatches now run the same dev workflow as pull request
 - Smoke with `./bin/dev test --filter x` confirmed exit 1 before execution. A project source file passed individually also returned 1.
 - Smoke on the next product push to master by inspecting its CI run. Expect the merge workflow to upload both `Packages-<run number>` with the nupkg and `coverage` with coverage.cobertura.xml. Hosted uploads remain unverified locally.
 - `ganda repo audit --fix` passed with 47 checks, zero failures and two advisory warnings. The package project URL returned HTTP 404 and the .editorconfig pattern for _Imports.cs matched no file.
+
+#### Round 1 fixes
+
+- M1 updated the release guide and source comments to describe the shared workflow and test route. M2 documented standalone builds, supported selectors, project-only tests and the coverage path in the runner.
+- `dotnet run --file tools/dev-cli/dev.cs -- self-install` passed.
+- `./bin/dev build` passed with zero warnings and errors and produced the Release package.
+- No test files changed or were named in the findings. This pass changed only documentation and comments.
+- Smoke checked the CI steps with Python and PyYAML. The merge command, coverage directory and package artifact name matched the guide in the expected order.
+- `ganda repo audit --fix` passed 47 checks with zero failures. The package URL and unmatched path warnings remain.

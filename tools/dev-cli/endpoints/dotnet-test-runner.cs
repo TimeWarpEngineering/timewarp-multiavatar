@@ -1,6 +1,12 @@
 #region Purpose
 // Run the Jaribu test project through Microsoft.Testing.Platform and collect CI coverage.
 #endregion
+#region Design
+// Let dotnet test build so standalone dev test works on a clean checkout.
+// Jaribu's Microsoft.Testing.Platform host rejects --filter. Use its named selectors.
+// The tests compile as one project, so individual source files cannot run as runfiles.
+// Keep artifacts/coverage in sync with the coverage upload in .github/workflows/workflow.yml.
+#endregion
 
 namespace DevCli;
 

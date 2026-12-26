@@ -1,5 +1,6 @@
 #region Purpose
-// CI workflow command: pull requests build and test; release promotes the CI artifact.
+// Pull requests, pushes, and merge dispatches share the build and test pipeline.
+// Release mode promotes the package artifact from a successful master push.
 #endregion
 #region Design
 // Release mode never restores, builds, or packs the product. It promotes the

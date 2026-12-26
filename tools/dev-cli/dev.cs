@@ -4,7 +4,7 @@
 #endregion
 #region Design
 // Thin wrapper around TimeWarp.Nuru. Shared endpoints (clean, self-install,
-// check-version, release) come from TimeWarp.Nuru.DevCli and require the DI
+// check-version, test, release) come from TimeWarp.Nuru.DevCli and require the DI
 // registrations below (NURU050 names any that are missing).
 #endregion
 
