@@ -15,17 +15,33 @@ again.
 - **No symbol package.** CI uploads `artifacts/packages/*.nupkg` only.
   `GeneratePackageOnBuild` is Release-only, so a Debug build does not replace
   that nupkg.
-- **Humans type a version exactly once**, in the props-bump pull request. The
-  tag, the GitHub Release, the gates, and the NuGet push derive from that value.
+- **The first product walk after a release increments `-beta.N`.** The tag,
+  GitHub Release, gates, and NuGet push all use the resulting props version.
 - **Prerelease versions use the same pipeline.** `dev release` passes
   `--prerelease` when the version contains `-`.
 
 ## Normal release flow
 
-### 1. Bump the version and merge to master
+### 1. Merge the first product change after a release
 
-Open a pull request that changes `<Version>` in `source/Directory.Build.props`.
-After it merges, `workflow.yml` runs `dev workflow --mode merge` on the push
+Run `ganda task work <id>` for the next product change. If the branch still
+matches the `-beta.N` version on `origin/master` and that version has a
+local tag, the walk's `ganda repo audit --fix` increments `N` in
+`source/Directory.Build.props` on the task branch. For example,
+`1.0.0-beta.20` becomes `1.0.0-beta.21`.
+The walk commits the bump and attests it with the rest of the pull request.
+Do not add hand commits to that branch after attestation.
+
+Do not file or run a task just to increment the beta. Kanban-only walks
+leave the version unchanged. Until the product change merges, `dev release`
+refuses the already-tagged version. For a stable version, a major or minor
+change, or any other prerelease format, set `<Version>` on a task that
+explicitly calls for that change.
+
+See the [released-version rule](https://github.com/TimeWarpEngineering/timewarp-ganda/blob/master/documentation/developer/standards/released-version.md)
+from timewarp-ganda task 827.
+
+After the product pull request merges, `workflow.yml` runs `dev workflow --mode merge` on the push
 to `master`. The workflow installs the dev CLI, cleans the workspace, builds
 in Release, and runs the tests. The `ci` job then uploads the `coverage` artifact
 followed by `Packages-{run_number}`.

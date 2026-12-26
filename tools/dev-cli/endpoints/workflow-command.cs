@@ -5,9 +5,10 @@
 #region Design
 // Release mode never restores, builds, or packs the product. It promotes the
 // Packages-* artifact the green master push already built (tag-gate,
-// check-version, locate-run, download-artifact, verify, push). Verify checks
-// the nupkg names against the props version and the ganda attestation of
-// HEAD's tree. This repo ships one nupkg and no symbol package. The push
+// check-version, locate-run, download-artifact, verify, push). The tag gate
+// checks the ganda attestation of HEAD's tree in step 1. Verify checks nupkg
+// names against the packable projects and props version in step 5.
+// This repo ships one nupkg and no symbol package. The push
 // copies that nupkg into its own directory before dotnet nuget push, so a
 // stray sibling cannot ride along.
 // workflow_dispatch maps to merge unless --mode release is passed. workflow.yml
