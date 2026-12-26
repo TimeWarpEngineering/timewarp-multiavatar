@@ -19,6 +19,7 @@ Give the library a smaller, typed public API.
 ## Session
 
 Task 034 combines both breaks in the beta API. The loaders moved in 033. The trailing-colour regression still calls ThemeService directly. No test calls GetAllParts.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T19:25:35Z
 
 ## Spec corrections
 
