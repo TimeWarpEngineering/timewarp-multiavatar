@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Library</OutputType>
+    <IsAotCompatible>true</IsAotCompatible>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
     <AssemblyName>TimeWarp.Multiavatar</AssemblyName>
     <RootNamespace>TimeWarp.Multiavatar</RootNamespace>
