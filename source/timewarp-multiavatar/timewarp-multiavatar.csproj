@@ -9,7 +9,7 @@
     <!-- NuGet Package Metadata -->
     <PackageId>TimeWarp.Multiavatar</PackageId>
     <Title>TimeWarp Multiavatar</Title>
-    <Description>A .NET library for generating unique, deterministic avatars from any text input. Creates beautiful SVG avatars with 48 billion unique variations based on SHA256 hashing.</Description>
+    <Description>A .NET library for generating unique, deterministic avatars from any text input. Creates beautiful SVG avatars with 12 billion unique variations based on SHA256 hashing.</Description>
     <PackageTags>avatar;svg;multiavatar;generator;identity;profile;deterministic</PackageTags>
   </PropertyGroup>
 

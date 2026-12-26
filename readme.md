@@ -25,22 +25,7 @@ string svgNoEnv = MultiavatarGenerator.Generate("username", sansEnv: true);
 File.WriteAllText("avatar.svg", svg);
 ```
 
-## Command Line Tool
-
-Install the TimeWarp.Ganda.Tool:
-
-```bash
-dotnet tool install --global TimeWarp.Ganda.Tool
-timewarp multiavatar "user@example.com" --output avatar.svg
-```
-
-## Standalone Executable
-
-```bash
-multiavatar "user@example.com" --output avatar.svg
-multiavatar "username" --no-env
-multiavatar "test" --output-hash
-```
+For command-line use, run `ganda multiavatar`.
 
 ---
 
