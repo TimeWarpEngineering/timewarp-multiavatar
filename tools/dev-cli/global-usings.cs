@@ -5,7 +5,6 @@
 // Command handlers implement ICommand of Unit. Those types are declared in TimeWarp.Mediator.
 #endregion
 
-global using System.Diagnostics;
 global using System.Text.Json;
 
 global using TimeWarp.Nuru;

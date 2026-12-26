@@ -33,16 +33,16 @@ Removed the mismatched clean step from `dev build`. Use `dev clean` to clear all
 
 ### Review disposition
 
-- Round 1 (effort 1, roster `general`), reviewed at e378d634a09c216077f46163e3cc5184b5880fb5: 1 open nit, 0 bugs, 0 suggestions. Not yet disposed; a fix pass is needed.
-- M1: `global using System.Diagnostics;` is still in `tools/dev-cli/global-usings.cs:8`. The card lists it for deletion (RR-dev-cli-07, old lines 8-18), and no source compiled into the dev CLI was found to need it.
+- Round 1 (effort 1, roster `general`), reviewed at e378d634a09c216077f46163e3cc5184b5880fb5: 1 open nit, 0 bugs, 0 suggestions. Fixed in the second implementation pass.
+- M1 fixed. Removed `global using System.Diagnostics;` from `tools/dev-cli/global-usings.cs` (RR-dev-cli-07). The CLI compiled without it.
 - Goal restatement compared with `task.md`: no misread.
 - Files: `review/review-framework.md`, `review/round-1/`.
 
 ### How to validate
 
-- `dotnet run --file tools/dev-cli/dev.cs -- self-install` installed the updated CLI successfully.
+- `dotnet run --file tools/dev-cli/dev.cs -- self-install` installed the CLI successfully without the diagnostics import.
 - `./bin/dev build` passed in Release with zero warnings and zero errors.
-- No test files changed. A search of `tests/` for `BuildCommand` and `VerifySamplesCommand` found no covering files.
+- No test files changed or were named by M1. No tests cover the global imports. A search of `tests/` for `BuildCommand` and `VerifySamplesCommand` found no covering files.
 - Smoke — Run `./bin/dev build --help`, `./bin/dev clean --help`, `./bin/dev --capabilities` and `./bin/dev verify-samples`.
 - Expect — Build exposes only `--quiet` (`-q`), clean remains a standalone command and sample verification prints exactly `No samples in this repository`. All checks passed.
-- `ganda repo audit --fix` passed after the GitHub GraphQL limit reset restored the repository visibility lookup. 47 passed, 0 failed. Warnings were a package project URL returning HTTP 404 and one unmatched written path.
+- `ganda repo audit --fix` passed on the M1 fix. 47 passed, 0 failed. Warnings were a package project URL returning HTTP 404 and one unmatched written path.
