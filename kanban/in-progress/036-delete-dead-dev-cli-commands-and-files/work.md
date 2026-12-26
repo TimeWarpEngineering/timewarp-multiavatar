@@ -17,6 +17,12 @@
 
 - Task 036 implementation in the claimed worktree. Verified all four findings against the current files.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T18:30:38Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 3d3ac1ab-f4d2-417e-ae17-6d569d6b2432, max-turns 80, artifacts verdict.json — 2026-12-26T18:32:14Z
+- Implement oracle: implement-fix-2 by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns 500, Done — 2026-12-26T18:34:24Z
+
+## Review
+
+- Round 1: Blocked — open M1
 
 ## Notes
 
@@ -26,11 +32,18 @@ The installed Ganda build includes task 915, but the latest published GitHub rel
 
 Removed the mismatched clean step from `dev build`. Use `dev clean` to clear all configurations. The required `verify-samples` command now reports that the repository has no samples. Removed the unused props file, redundant global imports and a stray CI prompt.
 
+### Review disposition
+
+- Round 1 (effort 1, roster `general`), reviewed at e378d634a09c216077f46163e3cc5184b5880fb5: 1 open nit, 0 bugs, 0 suggestions. Fixed in the second implementation pass.
+- M1 fixed. Removed `global using System.Diagnostics;` from `tools/dev-cli/global-usings.cs` (RR-dev-cli-07). The CLI compiled without it.
+- Goal restatement compared with `task.md`: no misread.
+- Files: `review/review-framework.md`, `review/round-1/`.
+
 ### How to validate
 
-- `dotnet run --file tools/dev-cli/dev.cs -- self-install` installed the updated CLI successfully.
+- `dotnet run --file tools/dev-cli/dev.cs -- self-install` installed the CLI successfully without the diagnostics import.
 - `./bin/dev build` passed in Release with zero warnings and zero errors.
-- No test files changed. A search of `tests/` for `BuildCommand` and `VerifySamplesCommand` found no covering files.
+- No test files changed or were named by M1. No tests cover the global imports. A search of `tests/` for `BuildCommand` and `VerifySamplesCommand` found no covering files.
 - Smoke — Run `./bin/dev build --help`, `./bin/dev clean --help`, `./bin/dev --capabilities` and `./bin/dev verify-samples`.
 - Expect — Build exposes only `--quiet` (`-q`), clean remains a standalone command and sample verification prints exactly `No samples in this repository`. All checks passed.
-- `ganda repo audit --fix` passed after the GitHub GraphQL limit reset restored the repository visibility lookup. 47 passed, 0 failed. Warnings were a package project URL returning HTTP 404 and one unmatched written path.
+- `ganda repo audit --fix` passed on the M1 fix. 47 passed, 0 failed. Warnings were a package project URL returning HTTP 404 and one unmatched written path.
