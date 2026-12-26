@@ -23,7 +23,7 @@
 ## Review
 
 - Round 1: Blocked — open M1
-
+- Round 2: Done
 ## Notes
 
 The installed Ganda build includes task 915, but the latest published GitHub release (v1.0.0-beta.39, November 29) predates it. Use the fallback until a release includes the audit opt-out. The separate scaffold change belongs in timewarp-ganda (review recommendation T15).
@@ -36,8 +36,9 @@ Removed the mismatched clean step from `dev build`. Use `dev clean` to clear all
 
 - Round 1 (effort 1, roster `general`), reviewed at e378d634a09c216077f46163e3cc5184b5880fb5: 1 open nit, 0 bugs, 0 suggestions. Fixed in the second implementation pass.
 - M1 fixed. Removed `global using System.Diagnostics;` from `tools/dev-cli/global-usings.cs` (RR-dev-cli-07). The CLI compiled without it.
+- Round 2 (effort 1, roster `general`), reviewed at 6111616e466d42fbaf72fcc55f1ce1312dcd148f: M1 confirmed fixed, no new findings. Final count: 0 open, 1 fixed nit, 0 wontfix. Disposition: clean.
 - Goal restatement compared with `task.md`: no misread.
-- Files: `review/review-framework.md`, `review/round-1/`.
+- Files: `review/review-framework.md`, `review/round-1/`, `review/round-2/`.
 
 ### How to validate
 
