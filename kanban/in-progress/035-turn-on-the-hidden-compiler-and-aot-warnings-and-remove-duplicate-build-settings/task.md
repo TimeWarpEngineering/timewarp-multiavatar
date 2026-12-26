@@ -10,10 +10,10 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-library-06:** AOT-friendly claim has no build check (`IsAotCompatible` not set).
-- [ ] **RR-build-ci-05:** `WarningLevel` 5 turns off every compiler warning added since C# 9.
-- [ ] **RR-dev-cli-05:** 17 diagnostics are off, including the four AOT and trimming ones, and only one is explained.
-- [ ] **RR-build-ci-09:** Small duplicates and leftovers in the build files.
+- [x] **RR-library-06:** AOT-friendly claim has no build check (`IsAotCompatible` not set).
+- [x] **RR-build-ci-05:** `WarningLevel` 5 turns off every compiler warning added since C# 9.
+- [x] **RR-dev-cli-05:** 17 diagnostics are off, including the four AOT and trimming ones, and only one is explained.
+- [x] **RR-build-ci-09:** Small duplicates and leftovers in the build files.
 
 ## What to do
 

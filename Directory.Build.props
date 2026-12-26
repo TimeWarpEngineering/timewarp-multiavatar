@@ -2,27 +2,17 @@
 <Project>
   <Import Project="$(MSBuildThisFileDirectory)msbuild/repository.props" />
   <PropertyGroup>
-    <!-- Enable Central Package Management -->
-    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-
     <!-- Common .NET SDK Properties -->
     <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
-    <!-- Disable CA1303 for console utilities -->
-    <NoWarn>$(NoWarn);CA1303</NoWarn>
-
     <!-- Analyzer Settings -->
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <WarningLevel>5</WarningLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisMode>All</AnalysisMode>
     <AnalysisLevel>latest-all</AnalysisLevel>
-
-    <!-- Enable .NET Analyzers -->
-    <EnableNETAnalyzers>true</EnableNETAnalyzers>
 
     <!-- Report analyzer issues in build output -->
     <ReportAnalyzer>true</ReportAnalyzer>
@@ -30,9 +20,6 @@
     <!-- Fail build on analyzer warnings since TreatWarningsAsErrors is true -->
     <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
 
-    <!-- Shared Package Metadata (Version lives in source/Directory.Build.props) -->
-    <Authors>Steven T. Cramer</Authors>
-    <RepositoryUrl>https://github.com/TimeWarpEngineering/timewarp-multiavatar</RepositoryUrl>
     <PackageLicenseExpression>Unlicense</PackageLicenseExpression>
   </PropertyGroup>
 <ItemGroup><PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" /><AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" /></ItemGroup><ItemGroup><PackageReference Include="TimeWarp.SourceGenerators" PrivateAssets="all" /></ItemGroup><ItemGroup><PackageReference Include="TimeWarp.Build.Tasks" PrivateAssets="all" /></ItemGroup></Project>
