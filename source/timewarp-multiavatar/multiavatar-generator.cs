@@ -4,8 +4,9 @@
 
 #region Design
 // Parts are layered in the fixed order env, head, clo, top, eyes, mouth; sansEnv blanks the env layer. The optional ver dictionary overrides the part number and theme variant chosen from the hash.
-// Hash slices map to parts as env 0-2, clo 2-4, head 4-6, mouth 6-8, eyes 8-10, top 10-12; each selection is a two-digit part number plus a theme variant letter (e.g. "12A"). The env part's number is the avatar type logged for debugging.
-// GetFinalSvg returns an empty string when the part template is missing and the uncoloured template when the theme has no colours for it.
+// Hash slices map to parts as env 0-2, clo 2-4, head 4-6, mouth 6-8, eyes 8-10, top 10-12; each selection is a two-digit part number plus a theme variant letter (e.g. "12A").
+// GetFinalSvg returns an empty string for a missing template and the uncoloured template for a missing theme. A theme variant missing the requested part throws KeyNotFoundException.
+// The library does no external I/O. All templates and themes are embedded resources.
 #endregion
 
 namespace TimeWarp.Multiavatar;
@@ -29,17 +30,10 @@ public static class MultiavatarGenerator
             ["top"] = HashService.GetPartSelection(hash.Substring(10, 2))
         };
         
-        string envPartSelection = parts["env"];
-        string avatarType = envPartSelection[..2];
-        
-        global::TimeWarp.Terminal.Terminal.WriteErrorLine($"DEBUG: Avatar type={avatarType} from env={envPartSelection}");
-        
         Dictionary<string, string> final = [];
         
         foreach (KeyValuePair<string, string> partKeyValuePair in parts)
         {
-            if (partKeyValuePair.Key == "part") continue;
-            
             string partNumber = partKeyValuePair.Value[..2];
             string partThemeVariant = partKeyValuePair.Value[^1..];
             
@@ -59,7 +53,6 @@ public static class MultiavatarGenerator
                 }
             }
             
-            global::TimeWarp.Terminal.Terminal.WriteErrorLine($"  Part {partKeyValuePair.Key}: partNumber={finalPartNumber}, theme={finalThemeVariant}");
             final[partKeyValuePair.Key] = GetFinalSvg(partKeyValuePair.Key, finalPartNumber, finalThemeVariant);
         }
         
@@ -92,11 +85,6 @@ public static class MultiavatarGenerator
         }
         
         string[] colors = ThemeService.GetThemeColors(avatarTypeNumber, themeVariant, partName);
-        if (colors.Length == 0)
-        {
-            return svgTemplate;
-        }
-        
         return ColorReplacementService.ReplaceColors(svgTemplate, colors);
     }
 }

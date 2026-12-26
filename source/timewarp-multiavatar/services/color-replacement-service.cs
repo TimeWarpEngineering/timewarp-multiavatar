@@ -25,8 +25,6 @@ public static partial class ColorReplacementService
             string fullMatch = placeholderMatchCollection[i].Value;
             string replacement = colors[i] + ";";
             
-            global::TimeWarp.Terminal.Terminal.WriteErrorLine($"Replacing first occurrence of {fullMatch} -> {replacement}");
-            
             int index = resultFinal.IndexOf(fullMatch, StringComparison.Ordinal);
             if (index >= 0)
             {

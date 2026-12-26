@@ -6,8 +6,8 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-library-01:** Every `Generate` call writes debug traces to stderr; they are the only use of `TimeWarp.Terminal`.
-- [ ] **RR-library-08:** Small dead code and a stale Design sentence.
+- [x] **RR-library-01:** Every `Generate` call writes debug traces to stderr; they are the only use of `TimeWarp.Terminal`.
+- [x] **RR-library-08:** Small dead code and a stale Design sentence.
 
 ## What to do
 
