@@ -6,8 +6,8 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-library-07:** Documentation drift: NuGet description says 48 billion variations, the code makes 12 billion.
-- [ ] **RR-build-ci-07:** Documentation drift: readme installs a tool package that does not exist.
+- [x] **RR-library-07:** Documentation drift: NuGet description says 48 billion variations, the code makes 12 billion.
+- [x] **RR-build-ci-07:** Documentation drift: readme installs a tool package that does not exist.
 
 ## What to do
 
