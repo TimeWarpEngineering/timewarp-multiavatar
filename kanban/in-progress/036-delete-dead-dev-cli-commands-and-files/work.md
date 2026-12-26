@@ -18,6 +18,7 @@
 - Task 036 implementation in the claimed worktree. Verified all four findings against the current files.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T18:30:38Z
 - Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 3d3ac1ab-f4d2-417e-ae17-6d569d6b2432, max-turns 80, artifacts verdict.json — 2026-12-26T18:32:14Z
+- Implement oracle: implement-fix-2 by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns 500, Done — 2026-12-26T18:34:24Z
 
 ## Review
 
