@@ -1,22 +1,29 @@
 #region Purpose
-// Model that splits a three-character part selection (e.g. "07C") into its two-character part type and one-character theme variant.
+// A hash selection supplies both values. An override can leave either value to the hash.
 #endregion
 
 namespace TimeWarp.Multiavatar;
 
-public class AvatarPart
+public readonly record struct AvatarPartSelection
 {
-    public string PartType { get; set; } = string.Empty;
-    public string Theme { get; set; } = string.Empty;
-    
-    public AvatarPart(string selection)
+    public int? PartNumber { get; }
+    public ThemeVariant? ThemeVariant { get; }
+
+    public AvatarPartSelection(int? partNumber = null, ThemeVariant? themeVariant = null)
     {
-        ArgumentNullException.ThrowIfNull(selection);
-        
-        if (selection.Length == 3)
+        if (partNumber is < 0 or > 15)
         {
-            PartType = selection.Substring(0, 2);
-            Theme = selection.Substring(2, 1);
+            throw new ArgumentOutOfRangeException(nameof(partNumber));
         }
+
+        if (themeVariant.HasValue && !Enum.IsDefined(themeVariant.Value))
+        {
+            throw new ArgumentOutOfRangeException(nameof(themeVariant));
+        }
+
+        PartNumber = partNumber;
+        ThemeVariant = themeVariant;
     }
+
+    public override string ToString() => string.Create(CultureInfo.InvariantCulture, $"{PartNumber:D2}{ThemeVariant}");
 }

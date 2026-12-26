@@ -12,8 +12,8 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-library-03:** Part selection and `ver` are untyped strings; invalid overrides fail inconsistently (constructed).
-- [ ] **RR-library-04:** Evidence gap: internal helpers are public and hand out the shared caches (constructed).
+- [x] **RR-library-03:** Part selection and `ver` are untyped strings; invalid overrides fail inconsistently (constructed).
+- [x] **RR-library-04:** Evidence gap: internal helpers are public and hand out the shared caches (constructed).
 
 ## What to do
 

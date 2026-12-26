@@ -8,7 +8,7 @@
 
 namespace TimeWarp.Multiavatar;
 
-public static class PartTemplates
+internal static class PartTemplates
 {
     private static readonly Dictionary<string, Dictionary<string, string>> Templates =
         AvatarDataLoader.Load("svg_templates", MultiavatarJsonContext.Default.DictionaryStringString);
@@ -24,10 +24,5 @@ public static class PartTemplates
         }
         
         return string.Empty;
-    }
-    
-    public static Dictionary<string, string> GetAllParts(string avatarType)
-    {
-        return Templates.TryGetValue(avatarType, out Dictionary<string, string>? parts) ? parts : [];
     }
 }

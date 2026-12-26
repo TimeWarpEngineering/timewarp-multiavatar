@@ -8,7 +8,7 @@
 
 namespace TimeWarp.Multiavatar;
 
-public static class ThemeService
+internal static class ThemeService
 {
     private static readonly Dictionary<string, Theme> Themes =
         AvatarDataLoader.Load("themes", MultiavatarJsonContext.Default.Theme);
@@ -18,22 +18,22 @@ public static class ThemeService
         return Themes.TryGetValue(themeNumber, out Theme? theme) ? theme : null;
     }
     
-    public static string[] GetThemeColors(string themeNumber, string variant, string partName)
+    public static string[] GetThemeColors(string themeNumber, ThemeVariant themeVariant, string partName)
     {
         Theme? theme = GetTheme(themeNumber);
         if (theme == null) return [];
         
-        Dictionary<string, string[]> variantData = variant switch
+        Dictionary<string, string[]> variantData = themeVariant switch
         {
-            "A" => theme.A,
-            "B" => theme.B,
-            "C" => theme.C,
-            _ => []
+            ThemeVariant.A => theme.A,
+            ThemeVariant.B => theme.B,
+            ThemeVariant.C => theme.C,
+            _ => throw new ArgumentOutOfRangeException(nameof(themeVariant))
         };
         
         if (!variantData.TryGetValue(partName, out string[]? colors))
         {
-            throw new KeyNotFoundException($"Part '{partName}' not found in theme {themeNumber} variant {variant}. Available parts: {string.Join(", ", variantData.Keys)}");
+            throw new KeyNotFoundException($"Part '{partName}' not found in theme {themeNumber} variant {themeVariant}. Available parts: {string.Join(", ", variantData.Keys)}");
         }
         
         return colors;
