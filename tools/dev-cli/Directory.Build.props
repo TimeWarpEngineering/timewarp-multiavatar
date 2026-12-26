@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <!-- Include command files in compilation -->
+    <Compile Include="$(NuruDevCliContentDirectory)test/*.cs" />
     <Compile Include="global-usings.cs" />
     <Compile Include="endpoints/**/*.cs" />
   </ItemGroup>
