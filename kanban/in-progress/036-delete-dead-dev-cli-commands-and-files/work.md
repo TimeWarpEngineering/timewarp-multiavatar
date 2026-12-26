@@ -17,6 +17,11 @@
 
 - Task 036 implementation in the claimed worktree. Verified all four findings against the current files.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-26T18:30:38Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 3d3ac1ab-f4d2-417e-ae17-6d569d6b2432, max-turns 80, artifacts verdict.json — 2026-12-26T18:32:14Z
+
+## Review
+
+- Round 1: Blocked — open M1
 
 ## Notes
 
@@ -25,6 +30,13 @@ The installed Ganda build includes task 915, but the latest published GitHub rel
 ## Results
 
 Removed the mismatched clean step from `dev build`. Use `dev clean` to clear all configurations. The required `verify-samples` command now reports that the repository has no samples. Removed the unused props file, redundant global imports and a stray CI prompt.
+
+### Review disposition
+
+- Round 1 (effort 1, roster `general`), reviewed at e378d634a09c216077f46163e3cc5184b5880fb5: 1 open nit, 0 bugs, 0 suggestions. Not yet disposed; a fix pass is needed.
+- M1: `global using System.Diagnostics;` is still in `tools/dev-cli/global-usings.cs:8`. The card lists it for deletion (RR-dev-cli-07, old lines 8-18), and no source compiled into the dev CLI was found to need it.
+- Goal restatement compared with `task.md`: no misread.
+- Files: `review/review-framework.md`, `review/round-1/`.
 
 ### How to validate
 
