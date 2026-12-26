@@ -6,10 +6,10 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-build-ci-01:** Two close master pushes fail a good run: both delete the same old artifact.
-- [ ] **RR-x-01:** Kanban-only pushes to master run a full build that releases do not need.
-- [ ] **RR-build-ci-03:** CI builds the shipped package with .NET 11 rc.3 although 11.0.101 is released.
-- [ ] **RR-build-ci-10:** Workflow uses action versions built for deprecated Node 20.
+- [x] **RR-build-ci-01:** Two close master pushes fail a good run: both delete the same old artifact.
+- [x] **RR-x-01:** Kanban-only pushes to master run a full build that releases do not need.
+- [x] **RR-build-ci-03:** CI builds the shipped package with .NET 11 rc.3 although 11.0.101 is released.
+- [x] **RR-build-ci-10:** Workflow uses action versions built for deprecated Node 20.
 
 ## What to do
 

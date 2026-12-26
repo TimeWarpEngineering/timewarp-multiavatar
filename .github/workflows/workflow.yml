@@ -4,13 +4,13 @@ name: CI/CD
 # pull_request, so every pull request reports a CI check. On a pull request,
 # dev workflow runs the shared PullRequestBuildClassifier (TimeWarp.Nuru.DevCli)
 # and skips build and test when the diff touches only non-build paths.
-# Push has no paths filter either: every master commit gets a green run whose
-# Packages-* artifact a later release promotes. A release event does not
-# restore, build, or pack. It promotes that artifact.
+# Skip kanban-only pushes to master. Releases walk back across those commits
+# to promote the Packages-* artifact from the last product build.
 
 on:
   push:
     branches: [ master ]
+    paths-ignore: ['kanban/**']
   pull_request:
     branches: [ master, 'feature/**']
   release:
@@ -51,20 +51,17 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      # write: keep-last-two prune deletes older Packages-* artifacts.
-      actions: write
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0  # The classifier diffs base...head; a shallow checkout fails the diff and builds.
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         # global.json names the test runner and does not pin an SDK.
         dotnet-version: '11.0.x'
-        dotnet-quality: 'preview'
 
     # --- pull request: dev workflow decides in C# whether build and test run ---
     - name: Run CI pipeline (pull request)
@@ -95,7 +92,7 @@ jobs:
         success() && (
         github.event_name == 'push' ||
         (github.event_name == 'workflow_dispatch' && inputs.mode == 'merge'))
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: coverage
         path: artifacts/coverage
@@ -106,65 +103,13 @@ jobs:
       # upload. The Release build packs into artifacts/packages. error fails
       # the push when no nupkg is found. Pull requests, dispatch, and the
       # release event do not upload.
-      id: upload-packages
       if: success() && github.event_name == 'push' && github.ref == 'refs/heads/master'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: Packages-${{ github.run_number }}
         path: artifacts/packages/*.nupkg
         if-no-files-found: error
         retention-days: 7
-
-    - name: Keep last two Packages artifacts
-      if: success() && steps.upload-packages.outcome == 'success'
-      env:
-        GH_TOKEN: ${{ github.token }}
-        EXPECTED_ARTIFACT: Packages-${{ github.run_number }}
-      run: |
-        $ErrorActionPreference = 'Stop'
-        if ([string]::IsNullOrEmpty($env:GITHUB_REPOSITORY) -or [string]::IsNullOrEmpty($env:EXPECTED_ARTIFACT)) {
-          throw 'GITHUB_REPOSITORY and EXPECTED_ARTIFACT must be set.'
-        }
-        $raw = @(gh api --paginate `
-          -H 'Accept: application/vnd.github+json' `
-          "/repos/$env:GITHUB_REPOSITORY/actions/artifacts?per_page=100" `
-          --jq '.artifacts[] | select((.name | startswith("Packages-")) and (.expired == false)) | [.created_at, (.id | tostring), .name] | @tsv')
-        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        $sorted = [System.Collections.Generic.List[string]]::new()
-        foreach ($line in $raw) {
-          if (-not [string]::IsNullOrEmpty($line)) { $sorted.Add($line) }
-        }
-        $sorted.Sort([System.StringComparer]::Ordinal)
-        $sorted.Reverse()
-        $listed = $false
-        foreach ($line in $sorted) {
-          $fields = $line.Split("`t", 3)
-          if ($fields.Length -ge 3 -and $fields[2] -ceq $env:EXPECTED_ARTIFACT) {
-            $listed = $true
-            break
-          }
-        }
-        if (-not $listed) {
-          Write-Output "Just-uploaded artifact $env:EXPECTED_ARTIFACT is not listed yet; skipping prune (keep-last-2 runs on the next green master push)."
-          exit 0
-        }
-        $keep = 2
-        $n = 0
-        foreach ($line in $sorted) {
-          $fields = $line.Split("`t", 3)
-          if ($fields.Length -lt 3 -or [string]::IsNullOrEmpty($fields[1])) { continue }
-          $createdAt = $fields[0]
-          $id = $fields[1]
-          $name = $fields[2]
-          $n++
-          if ($n -le $keep) {
-            Write-Output "Keeping $name (id=$id, created=$createdAt)"
-            continue
-          }
-          Write-Output "Deleting $name (id=$id, created=$createdAt)"
-          gh api --method DELETE "/repos/$env:GITHUB_REPOSITORY/actions/artifacts/$id"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        }
 
   release:
     # Release event, break-glass dispatch (mode=release) and the trusted
@@ -182,15 +127,14 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0  # Full history required for the release gate's tag-pin / ancestor checks
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
-          dotnet-quality: 'preview'
 
       - name: Validate break-glass confirmation
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.confirm != 'release'

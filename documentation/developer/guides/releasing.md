@@ -32,11 +32,12 @@ After it merges, the `push` event runs `workflow.yml`:
 The Release build writes `TimeWarp.Multiavatar.{Version}.nupkg` to
 `artifacts/packages`. On success, and only for a push to `master`, the `ci` job
 uploads `Packages-{run_number}` (`if-no-files-found: error`, `retention-days: 7`).
-Older `Packages-*` artifacts are then deleted, keeping the two newest. Pull
-requests do not upload. Nothing is published yet.
+GitHub retains each package artifact for seven days. If it expires before
+release, rerun the original push with `gh run rerun <run-id>` first.
+Pull requests do not upload packages. Nothing is published yet.
 
-The `push` trigger has no paths filter, so every master commit gets a run. A
-pull request has no paths filter either (every pull request reports CI). On a
+Pushes to `master` skip CI only when every changed path is under `kanban/`.
+Every pull request reports CI regardless of the paths changed. On a
 pull request, `dev workflow` calls `PullRequestBuildClassifier` and skips the
 build when the diff is only declared non-build paths. `readme.md` and
 `assets/logo.png` are build paths because they are packed into the nupkg
