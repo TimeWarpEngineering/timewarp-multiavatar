@@ -6,10 +6,10 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-dev-cli-02:** `dev build --clean` cleans Debug and then builds Release.
-- [ ] **RR-dev-cli-03:** `dev verify-samples` reports success without checking anything; the ganda audit requires the command.
-- [ ] **RR-dev-cli-07:** Dead `tools/dev-cli/source/Directory.Build.props` and unneeded global usings.
-- [ ] **RR-build-ci-04:** A walk's prompt file with a CI log is committed at the repository root.
+- [x] **RR-dev-cli-02:** `dev build --clean` cleans Debug and then builds Release.
+- [x] **RR-dev-cli-03:** `dev verify-samples` reports success without checking anything; the ganda audit requires the command.
+- [x] **RR-dev-cli-07:** Dead `tools/dev-cli/source/Directory.Build.props` and unneeded global usings.
+- [x] **RR-build-ci-04:** A walk's prompt file with a CI log is committed at the repository root.
 
 ## What to do
 
