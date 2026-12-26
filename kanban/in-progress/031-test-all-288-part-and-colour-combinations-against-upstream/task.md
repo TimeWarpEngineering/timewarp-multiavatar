@@ -6,7 +6,7 @@ The repository review found the problems below. This task fixes them together.
 
 ## Checklist
 
-- [ ] **RR-library-02:** Golden tests cover 54 of 288 part and colour combinations.
+- [x] **RR-library-02:** Golden tests cover 54 of 288 part and colour combinations.
 
 ## What to do
 
