@@ -2,6 +2,7 @@
 
 - Task 040 implementation by Codex, wave 20261227T201055Z-924303.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-27T20:25:02Z
+- Resumed after the 2026-12-28 task amendment authorized the released-version audit fix.
 
 ## Goal (implementer restatement)
 
@@ -14,7 +15,8 @@
 - TimeWarp.Terminal 2.0.0-beta.10 -> 2.0.0-beta.11 (dev-only: tools/dev-cli/Directory.Build.props)
 - Every outdated pin is dev-only.
 - Bump them.
-- Do not change <Version> in source/Directory.Build.props: the wave merges this task and does not release this repo.
+- The wave merges this task and does not release this repo.
+- Change <Version> in source/Directory.Build.props only as the released-version check of `ganda repo audit --fix` writes it (allowed 2026-12-28: what the audit fixes is the intended baseline).
 - After the bump, build.
 - Commit the bump, then for each new diagnostic id run `ganda repo fix <ID> --dry-run`.
 - When it applies a code fix the bumped analyzer package ships, run `ganda repo fix <ID>` and commit that diff.
@@ -24,17 +26,17 @@
 
 ## Notes
 
-The solution excludes the dev CLI. Compiling its runfile after the pin update exposed CS1061 and CS1503. I applied the task's hand-fix instruction to these two sites and limited all version edits to Directory.Packages.props.
+The solution excludes the dev CLI. Compiling its runfile after the pin update exposed CS1061 and CS1503. I applied the task's hand-fix instruction to these two sites and limited dependency pin edits to Directory.Packages.props.
 
 ## Results
 
-Updated the four development dependencies and adapted the workflow command to Amuru's typed file target and numeric GitHub run ID. The build validated 1.0.0-beta.21. The subsequent audit required a version change that conflicts with the card.
+Updated the four development dependencies and adapted the workflow command to Amuru's typed file target and numeric GitHub run ID. The released-version audit advanced the package version to 1.0.0-beta.22. No release ran.
 
 ### How to validate
 
 - `ganda repo fix CS1061 --dry-run` and `ganda repo fix CS1503 --dry-run` each proposed zero changes. Fixed both call sites by hand.
 - `dotnet run --file tools/dev-cli/dev.cs -- self-install` compiled and installed the updated CLI successfully.
-- `./bin/dev build` passed before and after the CLI fixes with zero warnings and zero errors.
+- `./bin/dev build` passed with zero warnings and zero errors and produced `TimeWarp.Multiavatar.1.0.0-beta.22.nupkg` locally.
 - No test files changed or referenced WorkflowCommand. CI runs the full suite.
 - Smoke with `./bin/dev --capabilities` and `./bin/dev workflow --help`. Expect the workflow route and its mode and API key options. Both checks passed without running a release.
-- `ganda repo audit --fix` passed 47 checks with zero failures and two advisories (package project URL HTTP 404 and unmatched _Imports.cs pattern). The released-version rule raised 1.0.0-beta.21 to 1.0.0-beta.22 because origin/master matches the local v1.0.0-beta.21 tag. The mandatory audit fix is isolated in a local commit pending resolution of the card's explicit version constraint. No release ran.
+- `ganda repo audit --fix` passed 47 checks with zero failures and two advisories (package project URL HTTP 404 and unmatched _Imports.cs pattern).
