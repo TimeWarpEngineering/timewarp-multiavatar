@@ -391,15 +391,7 @@ public sealed partial class WorkflowCommand
         ghApiBuilder = ghApiBuilder.WithEnvironmentVariable("GH_TOKEN", rebuildToken);
       }
 
-      int exitCode;
-      try
-      {
-        exitCode = await ghApiBuilder.RunAsync();
-      }
-      catch (System.ComponentModel.Win32Exception)
-      {
-        exitCode = -1;
-      }
+      int exitCode = await ghApiBuilder.RunAsync();
 
       if (exitCode == 0)
       {

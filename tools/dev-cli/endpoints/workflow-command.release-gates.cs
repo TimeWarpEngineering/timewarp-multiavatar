@@ -117,18 +117,15 @@ public sealed partial class WorkflowCommand
 
       string headSha = headCommandOutput.Stdout.Trim();
 
-      CommandOutput runListCommandOutput;
-      try
-      {
-        runListCommandOutput = await Gh.Run().List()
-          .WithWorkflow("workflow.yml")
-          .WithCommit(headSha)
-          .WithStatus("success")
-          .WithJson("databaseId", "event", "headSha", "createdAt")
-          .WithNoValidation()
-          .CaptureAsync(CancellationToken.None);
-      }
-      catch (System.ComponentModel.Win32Exception)
+      CommandOutput runListCommandOutput = await Gh.Run().List()
+        .WithWorkflow("workflow.yml")
+        .WithCommit(headSha)
+        .WithStatus("success")
+        .WithJson("databaseId", "event", "headSha", "createdAt")
+        .WithNoValidation()
+        .CaptureAsync(CancellationToken.None);
+
+      if (runListCommandOutput.NotFound)
       {
         return new LocateRunOutcome(LocateRunStatus.GhUnavailable, headSha, [], null);
       }
@@ -187,7 +184,7 @@ public sealed partial class WorkflowCommand
 
         Terminal.WriteLine($"Downloading artifact '{runArtifact.Name}' from run {ciRunSummary.DatabaseId} ({ciRunSummary.Event})...");
 
-        int exitCode = await Gh.Run().Download(ciRunSummary.DatabaseId.ToString(System.Globalization.CultureInfo.InvariantCulture))
+        int exitCode = await Gh.Run().Download(ciRunSummary.DatabaseId)
           .WithName(runArtifact.Name)
           .WithDirectory(artifactsDir)
           .WithWorkingDirectory(RepoRoot)
