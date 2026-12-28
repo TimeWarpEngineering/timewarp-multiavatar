@@ -29,6 +29,7 @@
 ## Review
 
 - Round 1: Blocked — open M1
+- M1 fixed in both release paths. Amuru beta.19 reports missing executables through command results when validation is disabled.
 
 ## Notes
 
@@ -36,13 +37,14 @@ The solution excludes the dev CLI. Compiling its runfile after the pin update ex
 
 ## Results
 
-Updated the four development dependencies and adapted the workflow command to Amuru's typed file target and numeric GitHub run ID. The released-version audit advanced the package version to 1.0.0-beta.22. No release ran.
+Updated the four development dependencies and adapted the workflow command to Amuru's typed file target and numeric GitHub run ID. The release gate now checks `NotFound` before the exit code so a missing GitHub CLI produces installation guidance. Site notification uses the returned exit code and remains non-fatal. The released-version audit advanced the package version to 1.0.0-beta.22. No release ran.
 
 ### How to validate
 
 - `ganda repo fix CS1061 --dry-run` and `ganda repo fix CS1503 --dry-run` each proposed zero changes. Fixed both call sites by hand.
 - `dotnet run --file tools/dev-cli/dev.cs -- self-install` compiled and installed the updated CLI successfully.
-- `./bin/dev build` passed with zero warnings and zero errors and produced `TimeWarp.Multiavatar.1.0.0-beta.22.nupkg` locally.
+- `./bin/dev build` passed with zero warnings and zero errors on the M1 fix pass.
 - No test files changed or referenced WorkflowCommand. CI runs the full suite.
+- Offline smoke passed. Invoke the compiled `WorkflowCommand.Handler.LocateCiRunAsync` via PowerShell reflection with only `git` on PATH. Expect `GhUnavailable`. Add a stub `gh` that writes `simulated-error` to stderr and exits 1. Expect `GhFailed` with that detail. Both outcomes matched.
 - Smoke with `./bin/dev --capabilities` and `./bin/dev workflow --help`. Expect the workflow route and its mode and API key options. Both checks passed without running a release.
 - `ganda repo audit --fix` passed 47 checks with zero failures and two advisories (package project URL HTTP 404 and unmatched _Imports.cs pattern).
