@@ -3,6 +3,7 @@
 - Task 040 implementation by Codex, wave 20261227T201055Z-924303.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-27T20:25:02Z
 - Resumed after the 2026-12-28 task amendment authorized the released-version audit fix.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-28T05:45:10Z
 
 ## Goal (implementer restatement)
 
