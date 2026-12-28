@@ -38,7 +38,3 @@ Updated the four development dependencies and adapted the workflow command to Am
 - No test files changed or referenced WorkflowCommand. CI runs the full suite.
 - Smoke with `./bin/dev --capabilities` and `./bin/dev workflow --help`. Expect the workflow route and its mode and API key options. Both checks passed without running a release.
 - `ganda repo audit --fix` passed 47 checks with zero failures and two advisories (package project URL HTTP 404 and unmatched _Imports.cs pattern). The released-version rule raised 1.0.0-beta.21 to 1.0.0-beta.22 because origin/master matches the local v1.0.0-beta.21 tag. The mandatory audit fix is isolated in a local commit pending resolution of the card's explicit version constraint. No release ran.
-
-## Blocked
-
-2026-12-27: Resolve the conflict between task 040's requirement to retain 1.0.0-beta.21 and the released-version audit rule requiring 1.0.0-beta.22. Authorize the bump in task.md or update the audit rule to exempt this dev-only refresh.
