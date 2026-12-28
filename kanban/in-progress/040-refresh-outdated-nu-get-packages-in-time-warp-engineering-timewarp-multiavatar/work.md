@@ -4,6 +4,7 @@
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-27T20:25:02Z
 - Resumed after the 2026-12-28 task amendment authorized the released-version audit fix.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-28T05:45:10Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 0005f669-5972-4328-a663-bd8440f1ba51, max-turns 80, artifacts verdict.json — 2026-12-28T05:47:37Z
 
 ## Goal (implementer restatement)
 
@@ -24,6 +25,10 @@
 - Hand-fix only the ids it reports with no code fix and the sites it leaves.
 - Do not name an id whose fix deletes text (TWA0053 deletes every comment it reports); hand-fix those.
 - Edit Directory.Packages.props in this repo only.
+
+## Review
+
+- Round 1: Blocked — open M1
 
 ## Notes
 
