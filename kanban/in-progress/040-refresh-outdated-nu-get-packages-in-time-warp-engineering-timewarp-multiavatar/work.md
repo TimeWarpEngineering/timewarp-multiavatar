@@ -31,7 +31,7 @@
 
 - Round 1: Blocked — open M1
 - M1 fixed in both release paths. Amuru beta.19 reports missing executables through command results when validation is disabled.
-
+- Round 2: Done
 ## Notes
 
 The solution excludes the dev CLI. Compiling its runfile after the pin update exposed CS1061 and CS1503. I applied the task's hand-fix instruction to these two sites and limited dependency pin edits to Directory.Packages.props.
@@ -39,6 +39,8 @@ The solution excludes the dev CLI. Compiling its runfile after the pin update ex
 ## Results
 
 Updated the four development dependencies and adapted the workflow command to Amuru's typed file target and numeric GitHub run ID. The release gate now checks `NotFound` before the exit code so a missing GitHub CLI produces installation guidance. Site notification uses the returned exit code and remains non-fatal. The released-version audit advanced the package version to 1.0.0-beta.22. No release ran.
+
+Review disposition: clean after 2 rounds (effort 1, roster `general`). M1 (suggestion) is fixed. Final counts: 0 open, 1 fixed, 0 wontfix. Records: `review/review-framework.md` and `review/round-2/merged.md`.
 
 ### How to validate
 
